@@ -20,10 +20,10 @@
       --hairline-strong: rgba(21, 56, 24, 0.18);
       --ink: #17331a;
       --text-primary: #152b18;
-      --text-secondary: #4c634e;
-      --text-muted: #6c806e;
-      --accent: #45b31a;
-      --accent-hover: #359210;
+      --text-secondary: #3b523e;
+      --text-muted: #4e6351;
+      --accent: #3a9c14;
+      --accent-hover: #26730a;
       --accent-soft: #e6f6dc;
       --positive: #2ea318;
       --positive-soft: #e6f7e1;
@@ -55,11 +55,12 @@
     body {
       margin: 0;
       font-family: "Space Grotesk", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 16px;
       color: var(--text-primary);
       background-color: var(--bg);
       background-image: linear-gradient(180deg, #e5f5d2 0%, #f3f7ef 260px);
       background-repeat: no-repeat;
-      line-height: 1.5;
+      line-height: 1.65;
     }
 
     code, pre, .mono {
@@ -1916,6 +1917,70 @@
       flex-shrink: 0;
     }
 
+    .where-am-i {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--hairline);
+      background-color: var(--card);
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .where-am-i-crumbs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .where-am-i-tag {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11.5px;
+      color: var(--accent-hover);
+      background-color: var(--accent-soft);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .where-am-i-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 150px;
+    }
+
+    .where-am-i-track {
+      width: 110px;
+      height: 6px;
+      border-radius: 999px;
+      background-color: var(--raised);
+      overflow: hidden;
+    }
+
+    .where-am-i-fill {
+      height: 100%;
+      width: 100%;
+      background-color: var(--accent);
+      transform-origin: left center;
+      transition: transform 200ms var(--ease);
+    }
+
+    body.is-dark .where-am-i {
+      background-color: #182820;
+      border-color: #2d4738;
+      color: var(--text-secondary);
+    }
+
+    body.is-dark .where-am-i-tag {
+      background-color: rgba(82, 196, 37, 0.16);
+      color: #86efac;
+    }
+
     .kisi-masthead {
       display: flex;
       flex-direction: column;
@@ -2357,7 +2422,7 @@
 
     .quiz-step-rail {
       display: grid;
-      grid-template-columns: repeat(12, minmax(0, 1fr));
+      grid-template-columns: repeat(8, minmax(0, 1fr));
       gap: 6px;
     }
 
@@ -2995,10 +3060,10 @@
       --hairline-strong: rgba(235, 245, 237, 0.22);
       --ink: #dff0e2;
       --text-primary: #eef6ef;
-      --text-secondary: #bad0bd;
-      --text-muted: #8ea692;
+      --text-secondary: #c4dac7;
+      --text-muted: #a4bca8;
       --accent: #52c425;
-      --accent-hover: #6ee03f;
+      --accent-hover: #7ee83e;
       --accent-soft: rgba(82, 196, 37, 0.18);
       --positive: #39c927;
       --positive-soft: rgba(57, 201, 39, 0.22);
@@ -3025,10 +3090,10 @@
     }
 
     body.is-dark .btn-primary {
-      background-color: #3fa518;
-      border-color: #5cd42d;
+      background-color: #267a0a;
+      border-color: #4cc922;
       color: #ffffff;
-      box-shadow: 0 3px 0 #21590b;
+      box-shadow: 0 3px 0 #164b06;
     }
 
     body.is-dark .btn-ink {
@@ -3404,7 +3469,7 @@
         align-items: flex-start;
       }
       .quiz-step-rail {
-        grid-template-columns: repeat(6, minmax(0, 1fr));
+        grid-template-columns: repeat(4, minmax(0, 1fr));
       }
       .hud-divider {
         display: none;
@@ -3485,6 +3550,471 @@
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
     }
+
+
+    /* Stage B: Consistent Semantic Boxes, Glossary Drawer, Inline Tooltips & Worked Examples */
+    .box-konsep,
+    .box-contoh,
+    .box-awas,
+    .box-tips {
+      border-radius: 12px;
+      padding: 14px 16px;
+      border: 1px solid var(--hairline-strong);
+      border-left-width: 4px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 16px;
+      line-height: 1.65;
+      max-width: 70ch;
+    }
+
+    .box-tag {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+    }
+
+    .box-konsep {
+      background-color: #eff6ff;
+      border-color: #bfdbfe;
+      border-left-color: #2563eb;
+      color: #1e3a5f;
+    }
+    .box-konsep .box-tag { color: #1d4ed8; }
+
+    .box-contoh {
+      background-color: #ecfdf5;
+      border-color: #a7f3d0;
+      border-left-color: #16a34a;
+      color: #14532d;
+    }
+    .box-contoh .box-tag { color: #15803d; }
+
+    .box-awas {
+      background-color: #fef2f2;
+      border-color: #fecaca;
+      border-left-color: #dc2626;
+      color: #7f1d1d;
+    }
+    .box-awas .box-tag { color: #b91c1c; }
+
+    .box-tips {
+      background-color: #fefce8;
+      border-color: #fde047;
+      border-left-color: #ca8a04;
+      color: #713f12;
+    }
+    .box-tips .box-tag { color: #a16207; }
+
+    body.is-dark .box-konsep {
+      background-color: rgba(37, 99, 235, 0.16);
+      border-color: rgba(96, 165, 250, 0.35);
+      border-left-color: #60a5fa;
+      color: #e0f2fe;
+    }
+    body.is-dark .box-konsep .box-tag { color: #93c5fd; }
+
+    body.is-dark .box-contoh {
+      background-color: rgba(22, 163, 74, 0.16);
+      border-color: rgba(74, 222, 128, 0.35);
+      border-left-color: #4ade80;
+      color: #dcfce7;
+    }
+    body.is-dark .box-contoh .box-tag { color: #86efac; }
+
+    body.is-dark .box-awas {
+      background-color: rgba(220, 38, 38, 0.18);
+      border-color: rgba(248, 113, 113, 0.4);
+      border-left-color: #f87171;
+      color: #fee2e2;
+    }
+    body.is-dark .box-awas .box-tag { color: #fca5a5; }
+
+    body.is-dark .box-tips {
+      background-color: rgba(202, 138, 4, 0.18);
+      border-color: rgba(250, 204, 21, 0.38);
+      border-left-color: #facc15;
+      color: #fef9c3;
+    }
+    body.is-dark .box-tips .box-tag { color: #fde047; }
+
+    .primer-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .summary-5 {
+      background-color: var(--card);
+      border: 1px solid var(--hairline-strong);
+      border-radius: 16px;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .summary-5-title {
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .summary-5 ol {
+      margin: 0;
+      padding-left: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 16px;
+      line-height: 1.6;
+      max-width: 70ch;
+      color: var(--text-primary);
+    }
+
+    body.is-dark .summary-5 {
+      background-color: #182820;
+      border-color: #2d4738;
+    }
+
+    .worked-ex-box {
+      background-color: var(--card);
+      border: 1px solid var(--hairline-strong);
+      border-radius: 16px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    body.is-dark .worked-ex-box {
+      background-color: #182820;
+      border-color: #2d4738;
+    }
+
+    .worked-step-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .worked-step-item {
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--hairline);
+      background-color: var(--bg);
+      font-size: 16px;
+      line-height: 1.6;
+      max-width: 70ch;
+    }
+
+    body.is-dark .worked-step-item {
+      background-color: #111c16;
+      border-color: #2d4738;
+    }
+
+    /* Inline Glossary Term & Popover */
+    .term-btn {
+      display: inline;
+      padding: 0 2px;
+      margin: 0;
+      border: none;
+      border-bottom: 1.5px dashed var(--accent);
+      background: transparent;
+      color: inherit;
+      font: inherit;
+      cursor: help;
+      border-radius: 3px;
+    }
+
+    .term-btn:hover,
+    .term-btn:focus-visible {
+      background-color: var(--accent-soft);
+    }
+
+    body.is-dark .term-btn {
+      border-bottom-color: #7ee83e;
+    }
+
+    body.is-dark .term-btn:hover,
+    body.is-dark .term-btn:focus-visible {
+      background-color: rgba(126, 232, 62, 0.16);
+    }
+
+    .term-popover {
+      position: fixed;
+      z-index: 120;
+      max-width: 320px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background-color: #152b18;
+      color: #f3f7ef;
+      border: 1px solid #45b31a;
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.35);
+      font-size: 14px;
+      line-height: 1.5;
+      display: none;
+    }
+
+    .term-popover.is-open {
+      display: block;
+    }
+
+    .term-popover-title {
+      font-weight: 600;
+      color: #86efac;
+      margin-bottom: 4px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Global Glossary Drawer Modal */
+    .glossary-backdrop {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(10, 20, 14, 0.62);
+      z-index: 110;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .glossary-backdrop.is-open {
+      display: flex;
+    }
+
+    .glossary-panel {
+      width: 100%;
+      max-width: 680px;
+      max-height: 84vh;
+      background-color: var(--card);
+      color: var(--text-primary);
+      border: 1px solid var(--hairline-strong);
+      border-radius: 18px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+    }
+
+    body.is-dark .glossary-panel {
+      background-color: #16241c;
+      border-color: #355442;
+    }
+
+    .glossary-list {
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-right: 4px;
+    }
+
+    .glossary-item {
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--hairline);
+      background-color: var(--bg);
+      font-size: 15px;
+      line-height: 1.55;
+    }
+
+    body.is-dark .glossary-item {
+      background-color: #111c16;
+      border-color: #2d4738;
+    }
+
+    /* Stage C: 16px+ Readable Measure (70ch), Calm Spacing & 44px Touch Targets */
+    .card-body,
+    .page-desc,
+    .story-text,
+    .spine-summary {
+      font-size: 16px;
+      line-height: 1.65;
+      max-width: 70ch;
+    }
+
+    .chapter-slide {
+      gap: 20px;
+    }
+
+    .btn,
+    .seg-btn,
+    .slide-pill,
+    .step-chip,
+    .kisi-topic-row,
+    .quiz-option,
+    .game-choice-btn {
+      min-height: 44px;
+    }
+
+    .btn-sm {
+      min-height: 44px;
+      padding: 8px 14px;
+    }
+
+
+    /* Stage D: Interactive Guides, Guided Mode, Comprehension Gate, Hints, Difficulty & Reduced Motion */
+    .howto-box {
+      border-radius: 12px;
+      padding: 12px 14px;
+      background-color: var(--raised);
+      border: 1px solid var(--hairline-strong);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 14.5px;
+      line-height: 1.55;
+    }
+
+    .howto-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .howto-goal {
+      font-size: 14.5px;
+      color: var(--text-primary);
+      max-width: 70ch;
+    }
+
+    .howto-steps {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--text-secondary);
+      font-size: 14px;
+      max-width: 70ch;
+    }
+
+    .guided-panel {
+      display: none;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background-color: var(--card);
+      border: 1px solid var(--accent);
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .guided-panel.is-open {
+      display: flex;
+    }
+
+    .is-guided-highlight {
+      outline: 3px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    .check-gate-card {
+      border: 1.5px solid var(--accent);
+      border-radius: 16px;
+      background-color: var(--card);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .check-gate-card.is-passed {
+      border-color: var(--hairline-strong);
+      background-color: var(--bg);
+    }
+
+    .check-q-item {
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--hairline);
+      background-color: var(--bg);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .check-q-opts {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .game-diff-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--hairline);
+      background-color: var(--bg);
+      font-size: 13px;
+    }
+
+    .hint-box {
+      padding: 10px 14px;
+      border-radius: 10px;
+      background-color: #fefce8;
+      border: 1px solid #fde047;
+      color: #713f12;
+      font-size: 14.5px;
+      line-height: 1.55;
+      max-width: 70ch;
+    }
+
+    body.is-dark .howto-box,
+    body.is-dark .check-gate-card,
+    body.is-dark .check-q-item,
+    body.is-dark .game-diff-bar,
+    body.is-dark .guided-panel {
+      background-color: #182820;
+      border-color: #2d4738;
+      color: var(--text-primary);
+    }
+
+    body.is-dark .guided-panel {
+      border-color: #52c425;
+    }
+
+    body.is-dark .hint-box {
+      background-color: rgba(202, 138, 4, 0.18);
+      border-color: rgba(250, 204, 21, 0.4);
+      color: #fef9c3;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    body.is-reduced-motion *,
+    body.is-reduced-motion *::before,
+    body.is-reduced-motion *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+
+    @media print {
+      .sidebar, .mobile-bar, .top-strip, .mobile-bottom-dock, .no-print, .confetti-canvas { display: none !important; }
+      .view-panel { display: none !important; }
+      #view-cheat { display: block !important; }
+      body, body.is-dark { background: #ffffff !important; color: #000000 !important; }
+      .card, .table-wrap, .callout-teal, .callout-note { box-shadow: none !important; background: #ffffff !important; color: #000000 !important; border-color: #888888 !important; }
+      .main-col { padding: 0 !important; }
+    }
   </style>
 </head>
 <body class="is-dark">
@@ -3519,13 +4049,21 @@
             <span class="nav-label">Kisi-kisi UTS</span>
             <span class="keycap">1</span>
           </button>
-          <button class="nav-btn" data-tab="router">
+          <button class="nav-btn" data-tab="intro">
             <span class="nav-icon" aria-hidden="true">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="14" width="20" height="6" rx="2"></rect><path d="M6.01 17H6"></path><path d="M10.01 17H10"></path><path d="M15 10v4"></path><path d="M17.84 7.17a4 4 0 0 0-5.66 0"></path><path d="M20.66 4.34a8 8 0 0 0-11.31 0"></path></svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
             </span>
-            <span class="nav-label">01 Router</span>
-            <span class="nav-dot" data-done-dot="router"></span>
+            <span class="nav-label">00 Pengantar</span>
+            <span class="nav-dot" data-done-dot="intro"></span>
             <span class="keycap">2</span>
+          </button>
+          <button class="nav-btn" data-tab="komdat">
+            <span class="nav-icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3"></path><path d="M21 8V5a2 2 0 0 0-2-2h-3"></path><path d="M3 16v3a2 2 0 0 0 2 2h3"></path><path d="M16 21h3a2 2 0 0 0 2-2v-3"></path><path d="M7 12h10"></path><path d="m14 9 3 3-3 3"></path></svg>
+            </span>
+            <span class="nav-label">01 Komunikasi</span>
+            <span class="nav-dot" data-done-dot="komdat"></span>
+            <span class="keycap">3</span>
           </button>
           <button class="nav-btn" data-tab="ip">
             <span class="nav-icon" aria-hidden="true">
@@ -3533,7 +4071,7 @@
             </span>
             <span class="nav-label">02 IP Address</span>
             <span class="nav-dot" data-done-dot="ip"></span>
-            <span class="keycap">3</span>
+            <span class="keycap">4</span>
           </button>
           <button class="nav-btn" data-tab="subnet">
             <span class="nav-icon" aria-hidden="true">
@@ -3541,7 +4079,7 @@
             </span>
             <span class="nav-label">03 Subnetting</span>
             <span class="nav-dot" data-done-dot="subnet"></span>
-            <span class="keycap">4</span>
+            <span class="keycap">5</span>
           </button>
           <button class="nav-btn" data-tab="kabel">
             <span class="nav-icon" aria-hidden="true">
@@ -3549,22 +4087,29 @@
             </span>
             <span class="nav-label">04 Kabel LAN</span>
             <span class="nav-dot" data-done-dot="kabel"></span>
-            <span class="keycap">5</span>
-          </button>
-          <button class="nav-btn" data-tab="komdat">
-            <span class="nav-icon" aria-hidden="true">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3"></path><path d="M21 8V5a2 2 0 0 0-2-2h-3"></path><path d="M3 16v3a2 2 0 0 0 2 2h3"></path><path d="M16 21h3a2 2 0 0 0 2-2v-3"></path><path d="M7 12h10"></path><path d="m14 9 3 3-3 3"></path></svg>
-            </span>
-            <span class="nav-label">05 Komunikasi</span>
-            <span class="nav-dot" data-done-dot="komdat"></span>
             <span class="keycap">6</span>
+          </button>
+          <button class="nav-btn" data-tab="router">
+            <span class="nav-icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="14" width="20" height="6" rx="2"></rect><path d="M6.01 17H6"></path><path d="M10.01 17H10"></path><path d="M15 10v4"></path><path d="M17.84 7.17a4 4 0 0 0-5.66 0"></path><path d="M20.66 4.34a8 8 0 0 0-11.31 0"></path></svg>
+            </span>
+            <span class="nav-label">05 Router</span>
+            <span class="nav-dot" data-done-dot="router"></span>
+            <span class="keycap">7</span>
           </button>
           <button class="nav-btn" data-tab="kuis">
             <span class="nav-icon" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
             </span>
             <span class="nav-label">Kuis UTS</span>
-            <span class="keycap">7</span>
+            <span class="keycap">8</span>
+          </button>
+          <button class="nav-btn" data-tab="cheat">
+            <span class="nav-icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+            </span>
+            <span class="nav-label">Cheat sheet</span>
+            <span class="keycap">9</span>
           </button>
         </nav>
       </div>
@@ -3583,7 +4128,7 @@
           <div class="progress-fill" id="sidebarBar" style="transform: scaleX(0);"></div>
         </div>
         <div class="progress-row" style="font-size: 12px; color: var(--text-muted);">
-          <span id="sidebarCount">0 dari 15 slide selesai</span>
+          <span id="sidebarCount">0 dari 18 slide selesai</span>
         </div>
       </div>
     </aside>
@@ -3596,12 +4141,14 @@
       </div>
       <div class="mobile-tabs" id="mobileNav">
         <button class="seg-btn is-active" data-tab="kisi">Kisi-kisi</button>
-        <button class="seg-btn" data-tab="router">01 Router</button>
+        <button class="seg-btn" data-tab="intro">00 Pengantar</button>
+        <button class="seg-btn" data-tab="komdat">01 Komdat</button>
         <button class="seg-btn" data-tab="ip">02 IP</button>
         <button class="seg-btn" data-tab="subnet">03 Subnet</button>
         <button class="seg-btn" data-tab="kabel">04 Kabel</button>
-        <button class="seg-btn" data-tab="komdat">05 Komdat</button>
+        <button class="seg-btn" data-tab="router">05 Router</button>
         <button class="seg-btn" data-tab="kuis">Kuis</button>
+        <button class="seg-btn" data-tab="cheat">Cheat</button>
       </div>
     </div>
 
@@ -3637,7 +4184,7 @@
             </div>
             <div class="speech-bubble">
               <span class="speech-label">Router Buddy</span>
-              <span id="mascotSpeech">Pilih modul di kiri atau tekan angka 1 sampai 7 untuk langsung belajar</span>
+              <span id="mascotSpeech">Pilih modul di kiri atau tekan angka 1 sampai 9 untuk langsung belajar</span>
             </div>
           </div>
           <div class="hud-bar">
@@ -3664,9 +4211,22 @@
               <span id="themeIconWrap" style="display:inline-flex; align-items:center;"></span>
               <span id="themeText">Mode Gelap</span>
             </button>
+            <button class="btn btn-sm" id="btnReduceMotion" style="height:32px; padding:0 10px;" aria-pressed="false" aria-label="Kurangi animasi tampilan">Animasi: Aktif</button>
+            <button class="btn btn-sm" id="btnOpenGlossary" style="height:32px; padding:0 12px;" aria-label="Buka glosarium istilah jaringan">Glosarium</button>
             <button class="btn btn-primary btn-sm" id="btnQuickQuiz" style="height:32px;">Kuis</button>
           </div>
         </header>
+
+        <nav class="where-am-i no-print" id="whereAmIBar" aria-label="Indikator lokasi belajar">
+          <div class="where-am-i-crumbs">
+            <span class="where-am-i-tag">Kamu di sini</span>
+            <span id="whereAmIText">Kisi-kisi UTS</span>
+          </div>
+          <div class="where-am-i-bar">
+            <div class="where-am-i-track"><div class="where-am-i-fill" id="whereAmIFill" style="transform: scaleX(0);"></div></div>
+            <span class="mono" style="font-size:12px;" id="whereAmIPct">0%</span>
+          </div>
+        </nav>
 
         <!-- VIEW 1: KISI-KISI -->
         <section class="view-panel is-visible" id="view-kisi">
@@ -3675,7 +4235,7 @@
               <div>
                 <div class="page-meta">Persiapan Ujian Tengah Semester</div>
                 <h1 class="page-title">Komunikasi Data dan Jaringan Komputer</h1>
-                <p class="page-desc">Alur belajar terhubung dari lima pokok bahasan ujian (Router, IP Address, Subnetting, Kabel LAN, Komunikasi Data) menuju Evaluasi Kuis UTS.</p>
+                <p class="page-desc">Alur belajar dimulai dari Pengantar, lalu lima pokok bahasan ujian secara berurutan (Komunikasi Data, IP Address, Subnetting, Kabel LAN, Router), dan ditutup dengan Kuis UTS.</p>
               </div>
               <button class="btn btn-sm" id="btnResetProgress">Reset progres</button>
             </div>
@@ -3691,12 +4251,12 @@
                 </div>
                 <div style="flex:1; min-width:0;">
                   <span class="hero-kicker">Langkah Berikutnya</span>
-                  <h2 class="kisi-next-title" id="continueChapterTitle">Bab 01: Router dan Konsep Routing</h2>
-                  <p class="kisi-next-sub" id="continueChapterSub">Mulai dari slide konsep Layer 3 OSI dan peraga routing.</p>
+                  <h2 class="kisi-next-title" id="continueChapterTitle">Bab 00: Pengantar Jaringan</h2>
+                  <p class="kisi-next-sub" id="continueChapterSub">Mulai dari analogi sistem pos untuk memahami apa itu jaringan.</p>
                   <div class="hero-bar-wrap" style="margin-top:8px;">
                     <div class="hero-bar-track"><div class="hero-bar-fill" id="continueBarFill" style="transform: scaleX(0);"></div></div>
                     <span class="hero-pct-badge" id="continuePctBadge">0%</span>
-                    <span class="mono" style="font-size:12px; color:var(--text-muted);" id="dailyGoalText">0 / 15 slide selesai</span>
+                    <span class="mono" style="font-size:12px; color:var(--text-muted);" id="dailyGoalText">0 / 18 slide selesai</span>
                   </div>
                 </div>
               </div>
@@ -3706,25 +4266,25 @@
             <div class="kisi-telemetry-bar">
               <div class="kisi-telemetry-item">
                 <span class="kisi-telemetry-label">Bab selesai</span>
-                <span class="kisi-telemetry-val" id="statModulesDone">0 / 5</span>
+                <span class="kisi-telemetry-val" id="statModulesDone">0 / 6</span>
               </div>
               <div class="kisi-telemetry-item">
                 <span class="kisi-telemetry-label">Subtopik kisi-kisi</span>
-                <span class="kisi-telemetry-val" id="statChecklistDone">0 / 15</span>
+                <span class="kisi-telemetry-val" id="statChecklistDone">0 / 18</span>
               </div>
               <div class="kisi-telemetry-item">
                 <span class="kisi-telemetry-label">Misi lab tuntas</span>
-                <span class="kisi-telemetry-val" id="questCountLabel">0 / 6 misi selesai</span>
+                <span class="kisi-telemetry-val" id="questCountLabel">0 / 7 misi selesai</span>
               </div>
               <button type="button" class="kisi-metric-btn" id="btnMetricQuiz" title="Buka Kuis Cepat UTS">
                 <span class="kisi-telemetry-label">Skor Kuis UTS</span>
-                <span class="kisi-telemetry-val" id="statBestQuiz">0 / 12</span>
+                <span class="kisi-telemetry-val" id="statBestQuiz">0 / 16</span>
               </button>
             </div>
 
             <div class="kisi-metro-rail">
               <div class="kisi-metro-head">
-                <span>Peta Unit Persiapan UTS: Jalur Misi Belajar (Bab 01 sampai Boss Kuis)</span>
+                <span>Peta Unit Persiapan UTS: Jalur Misi Belajar (Bab 00 sampai Boss Kuis)</span>
                 <span>Klik simpul untuk lompat langsung</span>
               </div>
               <div class="quest-trail" id="questTrail"></div>
@@ -3732,21 +4292,127 @@
           </div>
 
           <div>
-            <h2 class="section-head">Alur terpadu lima pokok bahasan dan Kuis UTS</h2>
+            <h2 class="section-head">Alur belajar dari Pengantar sampai Kuis UTS</h2>
             <div class="curriculum-spine" id="kisiGrid"></div>
           </div>
 
           <div class="view-footer">
-            <span style="font-size:13px; color:var(--text-muted);">Gunakan tombol angka 1 sampai 7 di keyboard untuk berpindah tab dengan cepat</span>
-            <button class="btn btn-primary" data-jump="router">Mulai Bab 01 Router</button>
+            <span style="font-size:13px; color:var(--text-muted);">Gunakan tombol angka 1 sampai 9 di keyboard untuk berpindah tab dengan cepat</span>
+            <button class="btn btn-primary" data-jump="intro">Mulai Bab 00 Pengantar</button>
           </div>
         </section>
 
-        <!-- VIEW 2: 01 ROUTER -->
+        <!-- VIEW 1B: 00 PENGANTAR -->
+        <section class="view-panel" id="view-intro">
+          <div class="page-header">
+            <div>
+              <div class="page-meta">Bab 00 . Mulai dari sini</div>
+              <h1 class="page-title">Pengantar Jaringan Komputer</h1>
+              <p class="page-desc">Bab ini tidak butuh pengetahuan awal. Kamu akan paham apa itu jaringan, kenapa perlu aturan, dan istilah dasar yang dipakai di semua bab.</p>
+            </div>
+            <button class="btn btn-sm" data-mark-done="intro">Tandai bab paham</button>
+          </div>
+
+          <div class="subpane is-active" data-chapter="intro" data-subpane="materi">
+            <div class="materi-guide-shell">
+              <div class="slide-deck-bar" data-slide-bar="intro">
+                <div class="slide-bar-top">
+                  <div class="slide-pills">
+                    <button class="slide-pill is-active is-visited" data-slide-pick="intro" data-idx="0">1. Jaringan seperti sistem pos</button>
+                    <button class="slide-pill" data-slide-pick="intro" data-idx="1">2. Protokol dan istilah dasar</button>
+                    <button class="slide-pill" data-slide-pick="intro" data-idx="2">3. Switch, router, gateway</button>
+                  </div>
+                  <span class="mono" style="font-size:12px;" data-slide-count="intro">Slide 1 / 3</span>
+                </div>
+                <div class="slide-track"><div class="slide-fill" data-slide-fill="intro" style="transform: scaleX(0.3333);"></div></div>
+              </div>
+              <div class="story-bridge" id="storyBridge-intro"></div>
+            </div>
+
+            <div class="chapter-slide is-active" data-slide-ch="intro" data-slide-idx="0">
+              <div class="callout-teal">
+                <span><strong>Analogi:</strong> Bayangkan kamu mengirim surat ke temanmu di kota lain. Surat itu dibawa lewat kantor pos sampai tiba di rumah temanmu.</span>
+              </div>
+              <div class="card">
+                <div class="card-title"><span class="dot-tag dot-teal"></span>Definisi singkat</div>
+                <p class="card-body">Jaringan komputer adalah kumpulan perangkat yang saling terhubung supaya bisa bertukar data.</p>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>Di dunia pos</th><th>Di dunia jaringan</th><th>Contoh</th></tr></thead>
+                  <tbody>
+                    <tr><td>Rumah pengirim dan penerima</td><td>Host</td><td>Laptop, HP, server</td></tr>
+                    <tr><td>Isi surat</td><td>Data</td><td>Pesan chat, halaman web</td></tr>
+                    <tr><td>Alamat di amplop</td><td>Alamat tujuan (IP Address)</td><td>192.168.1.10</td></tr>
+                    <tr><td>Kantor pos dan jalannya</td><td>Perangkat penghubung dan kabel</td><td>Switch, router, kabel LAN</td></tr>
+                    <tr><td>Aturan pengiriman pos</td><td>Protokol</td><td>TCP/IP</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="callout-note">
+                <span><strong>Kenapa ini penting?</strong> Semua bab berikutnya hanya memperinci satu per satu bagian dari analogi ini.</span>
+              </div>
+            </div>
+
+            <div class="chapter-slide" data-slide-ch="intro" data-slide-idx="1">
+              <div class="callout-teal">
+                <span><strong>Analogi:</strong> Kantor pos hanya bisa bekerja kalau semua orang memakai aturan yang sama, yaitu cara menulis alamat dan cara membungkus surat.</span>
+              </div>
+              <div class="card">
+                <div class="card-title"><span class="dot-tag dot-amber"></span>Protokol</div>
+                <p class="card-body">Protokol adalah aturan bersama tentang cara perangkat mengirim, menerima, dan memeriksa data. Tanpa aturan yang sama, dua perangkat tidak bisa saling mengerti.</p>
+              </div>
+              <div class="grid-2">
+                <div class="card"><div class="card-title"><span class="dot-tag dot-teal"></span>Host</div><p class="card-body">Perangkat yang punya alamat dan bisa mengirim atau menerima data.</p></div>
+                <div class="card"><div class="card-title"><span class="dot-tag dot-blue"></span>Paket (packet)</div><p class="card-body">Potongan data yang dikirim lewat jaringan beserta alamat tujuannya.</p></div>
+                <div class="card"><div class="card-title"><span class="dot-tag dot-green"></span>Frame</div><p class="card-body">Bungkus data di jaringan lokal yang memakai alamat fisik kartu jaringan (MAC).</p></div>
+                <div class="card"><div class="card-title"><span class="dot-tag dot-amber"></span>Header</div><p class="card-body">Bagian depan paket atau frame yang berisi keterangan seperti alamat pengirim dan tujuan.</p></div>
+              </div>
+              <div class="callout-note">
+                <span><strong>Awas salah kaprah:</strong> Paket dan frame bukan dua hal yang sama. Paket memakai alamat IP, sedangkan frame memakai alamat MAC.</span>
+              </div>
+            </div>
+
+            <div class="chapter-slide" data-slide-ch="intro" data-slide-idx="2">
+              <div class="callout-teal">
+                <span><strong>Analogi:</strong> Switch seperti petugas yang mengantar surat antar rumah di satu komplek. Router seperti kantor pos yang mengirim surat ke komplek atau kota lain.</span>
+              </div>
+              <div class="grid-3">
+                <div class="card"><div class="card-title"><span class="dot-tag dot-teal"></span>Switch</div><p class="card-body">Menghubungkan banyak host dalam satu jaringan lokal memakai alamat MAC.</p></div>
+                <div class="card"><div class="card-title"><span class="dot-tag dot-amber"></span>Router</div><p class="card-body">Menghubungkan jaringan yang berbeda dan memilih jalur memakai alamat IP.</p></div>
+                <div class="card"><div class="card-title"><span class="dot-tag dot-blue"></span>Gateway</div><p class="card-body">Pintu keluar sebuah jaringan menuju jaringan lain, biasanya berupa router.</p></div>
+              </div>
+              <div class="card">
+                <div class="card-title"><span class="dot-tag dot-green"></span>Peta bab yang akan kamu pelajari</div>
+                <p class="card-body">01 Komunikasi Data, 02 IP Address, 03 Subnetting, 04 Kabel LAN, lalu 05 Router. Urutannya dari konsep paling dasar ke yang memakai konsep sebelumnya.</p><div style="margin-top:10px;"><button type="button" class="btn btn-sm" data-open-glossary="1">Buka Glosarium Istilah (atau tekan G)</button></div>
+              </div>
+            </div>
+
+            <div class="slide-nav-footer">
+              <button class="btn btn-sm" data-slide-prev="intro" disabled style="display:none;">Slide sebelumnya</button>
+              <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-left:auto;">
+                <button class="btn btn-primary btn-sm" data-slide-next="intro">Slide berikutnya</button>
+                <button class="btn btn-sm" data-slide-finish="intro" data-jump="komdat">Lanjut ke 01 Komunikasi Data</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="summary-5" data-summary-ch="intro">
+            <div class="summary-5-title">Ringkasan 5 poin yang harus dihafal</div>
+            <ol><li>Jaringan komputer menghubungkan perangkat (host) agar bisa bertukar data memakai aturan bersama (protokol).</li><li>Paket membawa alamat logika IP (Layer 3), sedangkan frame membawa alamat fisik MAC (Layer 2).</li><li>Header adalah bagian depan paket atau frame yang menyimpan alamat pengirim dan tujuan.</li><li>Switch menghubungkan host di satu jaringan lokal; Router menghubungkan jaringan berbeda.</li><li>Gateway adalah pintu keluar suatu jaringan menuju jaringan lain, umumnya dijalankan oleh router.</li></ol>
+          </div>
+
+          <div class="view-footer">
+            <button class="btn" data-jump="kisi">Kembali ke Kisi-kisi</button>
+            <button class="btn btn-primary" data-jump="komdat">Lanjut ke 01 Komunikasi Data</button>
+          </div>
+        </section>
+
+        <!-- VIEW 2: 05 ROUTER -->
         <section class="view-panel" id="view-router">
           <div class="page-header">
             <div>
-              <div class="page-meta">Pokok bahasan pertama</div>
+              <div class="page-meta">Pokok bahasan kelima</div>
               <h1 class="page-title">Router dan Konsep Routing</h1>
               <p class="page-desc">Perangkat penghubung antarjaringan pada Network Layer (Layer 3 OSI) yang mencari jalur paling optimal untuk meneruskan paket data.</p>
             </div>
@@ -3760,7 +4426,7 @@
             </div>
             <div class="quest-banner" id="questBanner-router">
               <div style="font-size:13px;">
-                <strong>Misi Bab 01 (+25 XP):</strong> Tarik kabel atas di panggung 3D sampai putus (atau klik Putus jalur atas), lalu kirim paket sukses lewat Dynamic Routing.
+                <strong>Misi Bab 05 (+25 XP):</strong> Tarik kabel atas di panggung 3D sampai putus (atau klik Putus jalur atas), lalu kirim paket sukses lewat Dynamic Routing.
               </div>
               <span class="mono" style="font-size:12px;" id="questStatus-router">Belum selesai</span>
             </div>
@@ -3783,9 +4449,20 @@
             </div>
 
             <div class="chapter-slide is-active" data-slide-ch="router" data-slide-idx="0">
+              <div class="primer-stack">
+                <div class="box-konsep">
+                  <span class="box-tag">Analogi & Definisi . Router di Layer 3</span>
+                  <span>Jika switch hanya mengantar paket di dalam satu ruangan jaringan, Router seperti kantor pos antar-kota yang membaca alamat IP tujuan lalu memilih jalur tercepat (Best Path) ke jaringan lain.</span>
+                </div>
+                <div class="box-tips">
+                  <span class="box-tag">Kenapa ini penting?</span>
+                  <span>Di sinilah semua konsep Bab 01 sampai 04 bertemu: Router membaca IP (Bab 02) dan Subnet (Bab 03) pada Layer 3 OSI (Bab 01) yang dikirim lewat kabel (Bab 04).</span>
+                </div>
+              </div>
+
               <div class="illus-card" id="illusRouter">
                 <div class="illus-top">
-                  <div style="font-size:14px; font-weight:600;">Ilustrasi Interaktif Bab 01: Alur Keputusan Router di Layer 3</div>
+                  <div style="font-size:14px; font-weight:600;">Ilustrasi Interaktif Bab 05: Alur Keputusan Router di Layer 3</div>
                   <div class="illus-controls">
                     <button type="button" class="btn btn-primary btn-sm" id="illusRouterSend">Kirim paket</button>
                     <button type="button" class="btn btn-sm" id="illusRouterPause" disabled>Jeda</button>
@@ -4000,12 +4677,12 @@
           </div>
 
           <div class="subpane" data-chapter="router" data-subpane="play">
-            <!-- Mini-Game 1: Packet Traffic Controller -->
+            <!-- Mini-Game 5: Packet Traffic Controller -->
             <div class="game-frame" id="game-router-box">
               <div class="lab-header">
                 <div class="lab-title">
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
-                  <span>Mini-Game 1: Packet Traffic Controller</span>
+                  <span>Mini-Game 5: Packet Traffic Controller</span>
                 </div>
                 <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
                   <span class="mono" style="font-size:13px;" id="rgBestLabel">Rekor: 0/6</span>
@@ -4019,9 +4696,14 @@
             </div>
           </div>
 
+          <div class="summary-5" data-summary-ch="router">
+            <div class="summary-5-title">Ringkasan 5 poin yang harus dihafal</div>
+            <ol><li>Router bekerja pada Network Layer (Layer 3 OSI) untuk menghubungkan jaringan yang berbeda.</li><li>Router membaca IP tujuan lalu memeriksa tabel routing untuk memilih jalur terbaik (Best Path).</li><li>Static Routing diatur manual oleh administrator; cocok untuk jaringan kecil yang jalurnya tetap.</li><li>Dynamic Routing menghitung rute otomatis memakai protokol seperti RIP dan OSPF saat topologi berubah.</li><li>Port Console Router (misalnya Cisco) dikonfigurasi memakai kabel Roll-Over yang membalik pin 1-8 menjadi 8-1.</li></ol>
+          </div>
+
           <div class="view-footer">
-            <button class="btn" data-jump="kisi">Kembali ke Kisi-kisi</button>
-            <button class="btn btn-primary" data-jump="ip">Lanjut ke 02 IP Address</button>
+            <button class="btn" data-jump="kabel">Kembali ke 04 Kabel LAN</button>
+            <button class="btn btn-primary" data-jump="kuis">Lanjut ke Kuis Cepat UTS</button>
           </div>
         </section>
 
@@ -4043,7 +4725,7 @@
             </div>
             <div class="quest-banner" id="questBanner-ip">
               <div style="font-size:13px;">
-                <strong>Misi Bab 02 (+25 XP):</strong> Cek alamat 172.32.0.1 di detektor dan kirim satu paket Broadcast 3D ke semua Host.
+                <strong>Misi Bab 02 (+25 XP):</strong> Cek alamat 172.32.0.1 (IP Public di luar batas Private Kelas B) di detektor lalu kirim satu paket Broadcast 3D ke semua Host.
               </div>
               <span class="mono" style="font-size:12px;" id="questStatus-ip">Belum selesai</span>
             </div>
@@ -4160,6 +4842,21 @@
                 </div>
               </div>
 
+              <div class="primer-stack" id="binaryPrimerBox">
+                <div class="box-konsep">
+                  <span class="box-tag">Konsep . Prasyarat Biner</span>
+                  <span>Komputer hanya mengenal dua keadaan listrik: mati (0) dan nyala (1). Satu angka 0 atau 1 disebut 1 bit, dan 8 bit yang digabung disebut 1 oktet.</span>
+                </div>
+                <div class="box-contoh">
+                  <span class="box-tag">Contoh . Cara Konversi Desimal ke Biner (8 Bit)</span>
+                  <span>Setiap posisi bit dari kiri ke kanan punya bobot: 128, 64, 32, 16, 8, 4, 2, 1. Untuk menulis 192, nyalakan 128 dan 64 (128 + 64 = 192), hasilnya 11000000. Untuk angka 10, nyalakan 8 dan 2 (8 + 2 = 10), hasilnya 00001010.</span>
+                </div>
+                <div class="box-tips">
+                  <span class="box-tag">Kenapa ini penting?</span>
+                  <span>Alamat IPv4 dan Subnet Mask sebenarnya dibaca perangkat sebagai angka biner 32 bit. Paham 8 bobot ini membuat kamu mudah menghitung IP dan Subnetting di bab berikutnya.</span>
+                </div>
+              </div>
+
               <div class="peraga-box" id="octetTrainerBox">
                 <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
                   <div style="font-size:14px; font-weight:600;">Peraga Interaktif: Cara Menghitung Nilai Oktet (8 Bit = 128..1)</div>
@@ -4198,7 +4895,7 @@
                     <tbody>
                       <tr>
                         <td><strong>Kelas A</strong></td>
-                        <td class="mono">0 - 127</td>
+                        <td class="mono">1 - 126</td>
                         <td>Oktet A</td>
                         <td class="mono">255.0.0.0</td>
                       </tr>
@@ -4217,7 +4914,7 @@
                     </tbody>
                   </table>
                 </div>
-                <p style="font-size:13px; color:var(--text-muted); margin-top:8px;">Catatan teknis: pada tabel materi tertulis 0 - 127 untuk Kelas A, namun secara standar teknis oktet 0 dan 127 (seperti 127.0.0.1 untuk loopback) dicadangkan.</p>
+                <div class="box-awas" style="margin-top:10px;"><span class="box-tag">Awas salah kaprah</span><span>Alamat 127.0.0.0 sampai 127.255.255.255 (seperti 127.0.0.1) bukan untuk host Kelas A biasa, melainkan alamat loopback untuk menguji komputer itu sendiri. Oktet 0 juga dicadangkan untuk alamat jaringan default.</span></div>
               </div>
 
               <div>
@@ -4231,11 +4928,9 @@
                   </div>
                   <div class="card" style="border-color: rgba(180,83,9,0.4);">
                     <div class="card-title"><span class="dot-tag dot-amber"></span>Kelas B Private</div>
-                    <p class="mono" style="font-size:14px; margin-bottom:6px;">172.16.0.0 - 172.32.255.255</p>
+                    <p class="mono" style="font-size:14px; margin-bottom:6px;">172.16.0.0 - 172.31.255.255</p>
                     <p class="card-body" style="margin-bottom:8px;">Blok jaringan lokal skala menengah.</p>
-                    <div class="callout-note" style="padding:8px 10px; font-size:12px;">
-                      <span><strong>Catatan RFC 1918:</strong> Di slide tertulis 172.32.255.255, namun standar resmi RFC 1918 berakhir di 172.31.255.255 (/12).</span>
-                    </div>
+                    <p style="font-size:14px; color:var(--text-secondary);">Dipakai jaringan kantor atau kampus menengah. Alamat mulai 172.32.0.0 sudah termasuk IP Public.</p>
                   </div>
                   <div class="card">
                     <div class="card-title"><span class="dot-tag dot-blue"></span>Kelas C Private</div>
@@ -4364,8 +5059,13 @@
             </div>
           </div>
 
+          <div class="summary-5" data-summary-ch="ip">
+            <div class="summary-5-title">Ringkasan 5 poin yang harus dihafal</div>
+            <ol><li>IP Address adalah alamat logika di Layer 3 (bisa berubah); MAC Address adalah alamat fisik permanen di Layer 2.</li><li>IPv4 panjangnya 32 bit (4 oktet desimal, tiap oktet 8 bit berbobot 128 sampai 1); IPv6 panjangnya 128 bit.</li><li>Kelas IPv4: Kelas A (1-126, mask 255.0.0.0), Kelas B (128-191, mask 255.255.0.0), Kelas C (192-223, mask 255.255.255.0). Rentang 127.x adalah loopback.</li><li>IP Private: 10.0.0.0 - 10.255.255.255 (A), 172.16.0.0 - 172.31.255.255 (B), 192.168.0.0 - 192.168.255.255 (C).</li><li>Unicast mengirim data ke satu tujuan tertentu (1 ke 1); Broadcast mengirim ke semua host dalam satu jaringan (1 ke semua).</li></ol>
+          </div>
+
           <div class="view-footer">
-            <button class="btn" data-jump="router">Kembali ke 01 Router</button>
+            <button class="btn" data-jump="komdat">Kembali ke 01 Komunikasi Data</button>
             <button class="btn btn-primary" data-jump="subnet">Lanjut ke 03 Subnetting</button>
           </div>
         </section>
@@ -4463,6 +5163,21 @@
             </div>
 
             <div class="chapter-slide" data-slide-ch="subnet" data-slide-idx="1">
+              <div class="primer-stack" id="subnetBeginnerPrimer">
+                <div class="box-konsep">
+                  <span class="box-tag">Konsep . Kenapa Ada Subnetting?</span>
+                  <span>Bayangkan satu aula besar berisi 250 orang berbicara bersamaan: suasana jadi berisik. Subnetting memecah satu jaringan besar menjadi beberapa jaringan kecil (subnet) agar pesan Broadcast tidak membanjiri semua perangkat.</span>
+                </div>
+                <div class="box-contoh">
+                  <span class="box-tag">Konsep . Apa Arti Notasi /26 (CIDR)?</span>
+                  <span>Alamat IPv4 totalnya 32 bit. Tulisan /26 artinya 26 bit pertama dari kiri bernilai 1 untuk menandai identitas jaringan (Network ID), sedangkan sisanya 32 − 26 = 6 bit terakhir bernilai 0 untuk memberi nomor perangkat (Host ID).</span>
+                </div>
+                <div class="box-awas">
+                  <span class="box-tag">Awas salah kaprah . Kenapa Host Dikurangi 2?</span>
+                  <span>Dari semua alamat di satu subnet, dua alamat tidak boleh dipasang ke komputer atau HP. Alamat paling pertama dipakai sebagai Network Address (nama kelompok), dan alamat paling terakhir dipakai sebagai Broadcast Address (pengumuman ke semua host).</span>
+                </div>
+              </div>
+
               <div class="peraga-box" id="subnetFormulaDemo">
                 <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
                   <div style="font-size:14px; font-weight:600;">Peraga Interaktif: Panduan Menghitung Subnetting Langkah demi Langkah</div>
@@ -4563,6 +5278,27 @@
               </div>
             </div>
 
+              <div class="worked-ex-box" id="subnetWorkedExamples">
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
+                  <div>
+                    <div class="box-tag" style="color:var(--accent-hover);">Latihan Bertahap Subnetting (3 Contoh Soal)</div>
+                    <h3 style="font-size:18px; font-weight:600; margin-top:2px;">Buka langkah hitung satu per satu</h3>
+                  </div>
+                  <div class="seg-group" id="subnetExPicker">
+                    <button type="button" class="seg-btn is-active" data-subex="0">1. Mudah (/25)</button>
+                    <button type="button" class="seg-btn" data-subex="1">2. Sedang (192.168.1.70/26)</button>
+                    <button type="button" class="seg-btn" data-subex="2">3. Sedang-Lanjut (/27)</button>
+                  </div>
+                </div>
+                <div class="box-konsep" id="subnetExPrompt"></div>
+                <div class="worked-step-list" id="subnetExSteps"></div>
+                <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+                  <button type="button" class="btn btn-primary btn-sm" id="btnSubnetExNext">Tampilkan langkah berikutnya</button>
+                  <button type="button" class="btn btn-sm" id="btnSubnetExReset">Ulangi dari langkah 1</button>
+                  <span class="mono" style="font-size:12px; color:var(--text-muted);" id="subnetExCounter">Langkah 1 / 5</span>
+                </div>
+              </div>
+
             <div class="slide-nav-footer">
               <button class="btn btn-sm" data-slide-prev="subnet" disabled style="display:none;">Slide sebelumnya</button>
               <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-left:auto;">
@@ -4590,6 +5326,11 @@
                 <p style="font-size:14px; color:var(--text-secondary);">Aktifkan sakelar bit biner subnet mask dan tebak blok alamat dalam 5 ronde cepat.</p>
               </div>
             </div>
+          </div>
+
+          <div class="summary-5" data-summary-ch="subnet">
+            <div class="summary-5-title">Ringkasan 5 poin yang harus dihafal</div>
+            <ol><li>Notasi CIDR seperti /26 berarti 26 bit bernilai 1 untuk Network ID dan sisa 6 bit bernilai 0 untuk Host ID.</li><li>Jumlah subnet = 2 pangkat x (x adalah bit tambahan yang dipinjam di oktet mask).</li><li>Jumlah host valid = 2 pangkat y dikurangi 2 (y adalah bit host; dikurangi 1 Network Address dan 1 Broadcast Address).</li><li>Block Size (jarak antar blok subnet) = 256 dikurangi nilai oktet mask terakhir.</li><li>Hafalkan nilai oktet mask: /25 = 128, /26 = 192, /27 = 224, /28 = 240, /29 = 248, /30 = 252.</li></ol>
           </div>
 
           <div class="view-footer">
@@ -4639,6 +5380,17 @@
             </div>
 
             <div class="chapter-slide is-active" data-slide-ch="kabel" data-slide-idx="0">
+              <div class="primer-stack">
+                <div class="box-konsep">
+                  <span class="box-tag">Analogi & Definisi . Media Transmisi</span>
+                  <span>Jika data adalah kendaraan dan IP adalah alamat tujuan, kabel adalah jalan rayanya. Kabel menyalurkan sinyal listrik (tembaga) atau cahaya (serat kaca) pada Layer 1 (Physical).</span>
+                </div>
+                <div class="box-tips">
+                  <span class="box-tag">Kenapa ini penting?</span>
+                  <span>Memilih jenis kabel dan urutan warna pin RJ-45 yang keliru membuat perangkat tidak bisa terhubung meskipun alamat IP sudah benar.</span>
+                </div>
+              </div>
+
               <div class="illus-card" id="illusKabel">
                 <div class="illus-top">
                   <div style="font-size:14px; font-weight:600;">Ilustrasi Interaktif Bab 04: Simulasi Fisika Sinyal & Ketahanan Gangguan EMI</div>
@@ -4888,9 +5640,14 @@
             </div>
           </div>
 
+          <div class="summary-5" data-summary-ch="kabel">
+            <div class="summary-5-title">Ringkasan 5 poin yang harus dihafal</div>
+            <ol><li>Tiga media kabel terbimbing: Coaxial (inti tembaga), Twisted Pair (UTP tanpa pelindung, STP memakai foil anti-EMI), dan Fiber Optic (sinyal cahaya bebas EMI).</li><li>Pilinan pada kabel Twisted Pair berfungsi meredam crosstalk (sinyal saling mengganggu antar pasang kabel).</li><li>Urutan T568B: Putih-Oranye, Oranye, Putih-Hijau, Biru, Putih-Biru, Hijau, Putih-Cokelat, Cokelat.</li><li>Straight-Through (ujung A dan B sama) untuk perangkat berbeda jenis; Cross-Over (T568A dan T568B, tukar pin 1-3 dan 2-6) untuk perangkat sejenis.</li><li>Peralatan instalasi utama: Tang Crimping, konektor RJ-45, dan LAN Tester untuk memeriksa 8 pin.</li></ol>
+          </div>
+
           <div class="view-footer">
             <button class="btn" data-jump="subnet">Kembali ke 03 Subnetting</button>
-            <button class="btn btn-primary" data-jump="komdat">Lanjut ke 05 Komunikasi Data</button>
+            <button class="btn btn-primary" data-jump="router">Lanjut ke 05 Router</button>
           </div>
         </section>
 
@@ -4898,7 +5655,7 @@
         <section class="view-panel" id="view-komdat">
           <div class="page-header">
             <div>
-              <div class="page-meta">Pokok bahasan kelima</div>
+              <div class="page-meta">Pokok bahasan pertama</div>
               <h1 class="page-title">Proses Komunikasi Data</h1>
               <p class="page-desc">Lima komponen utama transmisi, elemen pendukung wajib, tiga arah aliran data, serta model referensi OSI dan TCP/IP.</p>
             </div>
@@ -4912,7 +5669,7 @@
             </div>
             <div class="quest-banner" id="questBanner-komdat">
               <div style="font-size:13px;">
-                <strong>Misi Bab 05 (+25 XP):</strong> Uji mode Full-Duplex 3D dan selesaikan satu putaran Mini-Game 5: OSI Stack Dash.
+                <strong>Misi Bab 01 (+25 XP):</strong> Uji mode Full-Duplex 3D dan selesaikan satu putaran Mini-Game 1: OSI Stack Dash.
               </div>
               <span class="mono" style="font-size:12px;" id="questStatus-komdat">Belum selesai</span>
             </div>
@@ -4935,9 +5692,20 @@
             </div>
 
             <div class="chapter-slide is-active" data-slide-ch="komdat" data-slide-idx="0">
+              <div class="primer-stack">
+                <div class="box-konsep">
+                  <span class="box-tag">Analogi & Definisi . Komunikasi Data</span>
+                  <span>Seperti menelepon teman: kamu adalah sumber (Source), HP mengubah suara jadi sinyal (Transmitter), udara/kabel jadi jalur (Media), HP teman mengubah sinyal kembali jadi suara (Receiver), dan telinga teman adalah tujuan (Destination).</span>
+                </div>
+                <div class="box-tips">
+                  <span class="box-tag">Kenapa ini penting?</span>
+                  <span>Tanpa lima komponen plus Pesan dan Protokol, data tidak bisa berpindah dari satu perangkat ke perangkat lain.</span>
+                </div>
+              </div>
+
               <div class="illus-card" id="illusKomdat">
                 <div class="illus-top">
-                  <div style="font-size:14px; font-weight:600;">Ilustrasi Interaktif Bab 05: Transformasi Data & Arah Transmisi Real-Time</div>
+                  <div style="font-size:14px; font-weight:600;">Ilustrasi Interaktif Bab 01: Transformasi Data & Arah Transmisi Real-Time</div>
                   <div class="illus-controls">
                     <div class="seg-group">
                       <button type="button" class="seg-btn is-active" data-ikom-mode="simplex">Simplex</button>
@@ -5163,12 +5931,12 @@
           </div>
 
           <div class="subpane" data-chapter="komdat" data-subpane="play">
-            <!-- Mini-Game 5: OSI Stack Dash -->
+            <!-- Mini-Game 1: OSI Stack Dash -->
             <div class="game-frame" id="game-komdat-box">
               <div class="lab-header">
                 <div class="lab-title">
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
-                  <span>Mini-Game 5: OSI Stack Dash</span>
+                  <span>Mini-Game 1: OSI Stack Dash</span>
                 </div>
                 <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
                   <div class="seg-group" id="osiGameModeGroup">
@@ -5186,9 +5954,14 @@
             </div>
           </div>
 
+          <div class="summary-5" data-summary-ch="komdat">
+            <div class="summary-5-title">Ringkasan 5 poin yang harus dihafal</div>
+            <ol><li>Lima komponen komunikasi data: Source, Transmitter, Media Transmisi, Receiver, dan Destination.</li><li>Dua elemen pendukung wajib: Pesan/Data (informasi yang dikirim) dan Protokol (aturan pengiriman).</li><li>Arah transmisi: Simplex satu arah (TV), Half-Duplex bergantian (walkie-talkie), Full-Duplex bersamaan (telepon).</li><li>Model OSI punya 7 layer (Application sampai Physical); Model TCP/IP meringkasnya menjadi 4 layer.</li><li>Enkapsulasi membungkus data turun dari Layer 7 ke 1 (Data, Segment, Packet, Frame, Bits); Dekapsulasi membuka dari 1 ke 7.</li></ol>
+          </div>
+
           <div class="view-footer">
-            <button class="btn" data-jump="kabel">Kembali ke 04 Kabel LAN</button>
-            <button class="btn btn-primary" data-jump="kuis">Lanjut ke Kuis Cepat UTS</button>
+            <button class="btn" data-jump="intro">Kembali ke 00 Pengantar</button>
+            <button class="btn btn-primary" data-jump="ip">Lanjut ke 02 IP Address</button>
           </div>
         </section>
 
@@ -5198,14 +5971,14 @@
             <div>
               <div class="page-meta">Evaluasi mandiri</div>
               <h1 class="page-title">Kuis Cepat UTS</h1>
-              <p class="page-desc">Dua belas soal pilihan ganda dari seluruh kisi-kisi materi. Jawaban langsung diperiksa disertai pembahasan singkat.</p>
+              <p class="page-desc">Enam belas soal pilihan ganda disusun berurutan dari materi paling dasar (Bab 00 sampai Bab 05), lengkap dengan 4 soal hitungan subnetting dan tautan Pelajari lagi.</p>
             </div>
             <button class="btn btn-sm" id="btnRestartQuiz">Ulangi kuis</button>
           </div>
 
           <div class="game-frame">
             <div class="lab-header">
-              <span class="mono" style="font-size:13px;" id="quizCounter">Soal 1 dari 12</span>
+              <span class="mono" style="font-size:13px;" id="quizCounter">Soal 1 dari 16</span>
               <div class="quiz-progress-track" aria-hidden="true">
                 <div class="quiz-progress-fill" id="quizProgressBar" style="transform: scaleX(0);"></div>
               </div>
@@ -5218,8 +5991,103 @@
           </div>
 
           <div class="view-footer">
-            <button class="btn" data-jump="komdat">Kembali ke 05 Komunikasi Data</button>
+            <button class="btn" data-jump="router">Kembali ke 05 Router</button>
+            <button class="btn" data-jump="cheat">Buka Cheat sheet UTS</button>
             <button class="btn" data-jump="kisi">Kembali ke Kisi-kisi</button>
+          </div>
+        </section>
+
+        <!-- VIEW 9: CHEAT SHEET -->
+        <section class="view-panel" id="view-cheat">
+          <div class="page-header">
+            <div>
+              <div class="page-meta">Ringkasan UTS</div>
+              <h1 class="page-title">Cheat sheet UTS</h1>
+              <p class="page-desc">Satu halaman berisi hal yang paling sering keluar. Tekan Cetak untuk membawanya di kertas.</p>
+            </div>
+            <button class="btn btn-sm btn-primary no-print" id="btnPrintCheat">Cetak halaman ini</button>
+          </div>
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-title"><span class="dot-tag dot-teal"></span>Model OSI (7 layer)</div>
+              <p class="card-body">7 Application, 6 Presentation, 5 Session, 4 Transport (Segment), 3 Network (Packet), 2 Data Link (Frame), 1 Physical (Bits). Enkapsulasi turun 7 ke 1, dekapsulasi naik 1 ke 7.</p>
+            </div>
+            <div class="card">
+              <div class="card-title"><span class="dot-tag dot-blue"></span>Model TCP/IP (4 layer)</div>
+              <p class="card-body">Application, Transport, Internet, Network Access.</p>
+            </div>
+            <div class="card">
+              <div class="card-title"><span class="dot-tag dot-amber"></span>Arah transmisi</div>
+              <p class="card-body">Simplex satu arah (siaran TV). Half-Duplex bergantian (walkie-talkie). Full-Duplex bersamaan (telepon).</p>
+            </div>
+            <div class="card">
+              <div class="card-title"><span class="dot-tag dot-green"></span>Router dan routing</div>
+              <p class="card-body">Router bekerja di Layer 3. Static routing diatur manual. Dynamic routing otomatis memakai protokol seperti RIP dan OSPF.</p>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Kelas IPv4</th><th>Oktet pertama</th><th>Mask bawaan</th></tr></thead>
+              <tbody>
+                <tr><td>A</td><td class="mono">1 - 126</td><td class="mono">255.0.0.0</td></tr>
+                <tr><td>B</td><td class="mono">128 - 191</td><td class="mono">255.255.0.0</td></tr>
+                <tr><td>C</td><td class="mono">192 - 223</td><td class="mono">255.255.255.0</td></tr>
+                <tr><td>D (multicast)</td><td class="mono">224 - 239</td><td>tidak dipakai host biasa</td></tr>
+                <tr><td>E (riset)</td><td class="mono">240 - 255</td><td>cadangan</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="callout-note">
+            <span><strong>Awas salah kaprah:</strong> Alamat 127.x.x.x (misalnya 127.0.0.1) adalah loopback, yaitu alamat komputer itu sendiri, bukan bagian Kelas A untuk host biasa.</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>IP Private</th><th>Rentang</th></tr></thead>
+              <tbody>
+                <tr><td>Kelas A</td><td class="mono">10.0.0.0 - 10.255.255.255</td></tr>
+                <tr><td>Kelas B</td><td class="mono">172.16.0.0 - 172.31.255.255</td></tr>
+                <tr><td>Kelas C</td><td class="mono">192.168.0.0 - 192.168.255.255</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>CIDR</th><th>Subnet mask</th><th>Block size</th><th>Host valid</th></tr></thead>
+              <tbody>
+                <tr><td class="mono">/24</td><td class="mono">255.255.255.0</td><td class="mono">256</td><td class="mono">254</td></tr>
+                <tr><td class="mono">/25</td><td class="mono">255.255.255.128</td><td class="mono">128</td><td class="mono">126</td></tr>
+                <tr><td class="mono">/26</td><td class="mono">255.255.255.192</td><td class="mono">64</td><td class="mono">62</td></tr>
+                <tr><td class="mono">/27</td><td class="mono">255.255.255.224</td><td class="mono">32</td><td class="mono">30</td></tr>
+                <tr><td class="mono">/28</td><td class="mono">255.255.255.240</td><td class="mono">16</td><td class="mono">14</td></tr>
+                <tr><td class="mono">/29</td><td class="mono">255.255.255.248</td><td class="mono">8</td><td class="mono">6</td></tr>
+                <tr><td class="mono">/30</td><td class="mono">255.255.255.252</td><td class="mono">4</td><td class="mono">2</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="callout-teal">
+            <span><strong>Rumus subnetting:</strong> Jumlah subnet = 2 pangkat x (x = bit yang dipinjam). Host valid = 2 pangkat y dikurangi 2 (y = bit host, dikurangi alamat network dan broadcast). Block size = 256 dikurangi nilai oktet mask.</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Pin</th><th>T568A</th><th>T568B</th></tr></thead>
+              <tbody>
+                <tr><td class="mono">1</td><td>Putih-Hijau</td><td>Putih-Oranye</td></tr>
+                <tr><td class="mono">2</td><td>Hijau</td><td>Oranye</td></tr>
+                <tr><td class="mono">3</td><td>Putih-Oranye</td><td>Putih-Hijau</td></tr>
+                <tr><td class="mono">4</td><td>Biru</td><td>Biru</td></tr>
+                <tr><td class="mono">5</td><td>Putih-Biru</td><td>Putih-Biru</td></tr>
+                <tr><td class="mono">6</td><td>Oranye</td><td>Hijau</td></tr>
+                <tr><td class="mono">7</td><td>Putih-Cokelat</td><td>Putih-Cokelat</td></tr>
+                <tr><td class="mono">8</td><td>Cokelat</td><td>Cokelat</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="callout-teal">
+            <span><strong>Jenis kabel UTP:</strong> Straight-Through (dua ujung sama) untuk perangkat berbeda jenis. Cross-Over (T568A di satu ujung, T568B di ujung lain) untuk perangkat sejenis. Roll-Over (pin dibalik penuh) untuk port Console router.</span>
+          </div>
+          <div class="view-footer no-print">
+            <button class="btn" data-jump="kuis">Kembali ke Kuis UTS</button>
+            <button class="btn btn-primary" data-jump="kisi">Kembali ke Kisi-kisi</button>
           </div>
         </section>
       </div>
@@ -5229,10 +6097,10 @@
   <div class="hearts-modal-backdrop" id="heartsEmptyModal" role="dialog" aria-modal="true" aria-labelledby="heartsModalTitle">
     <div class="hearts-modal-card">
       <div style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
-        <h2 id="heartsModalTitle" style="font-size:20px; font-weight:600; color:#991b1b;">Yah nyawa habis</h2>
+        <h2 id="heartsModalTitle" style="font-size:20px; font-weight:600; color:#991b1b;">Waktunya istirahat sejenak dan perkuat konsep</h2>
         <span class="mono" style="font-size:12px; color:#991b1b; background-color:#fee2e2; padding:4px 8px; border-radius:6px;">0/5 Nyawa</span>
       </div>
-      <p style="font-size:14px; line-height:1.5; color:#7f1d1d;">Yah nyawa habis, mau lanjut tapi kita tidak dapat poin kalau nyawanya habis, atau mau ulang materi yang berkaitan dengan yang salah sama materi-materi selanjutnya, terutama materi yang salah kita jawab.</p>
+      <p style="font-size:15px; line-height:1.6; color:#7f1d1d;">Salah adalah bagian wajar saat belajar jaringan dari nol. Kamu bisa langsung mengulang materi yang masih keliru untuk mengisi nyawa penuh kembali, atau tetap lanjut berlatih tanpa poin XP.</p>
       <div id="heartsWrongList" style="display:flex; flex-direction:column; gap:8px;"></div>
       <div style="display:flex; gap:10px; flex-wrap:wrap;">
         <button class="btn btn-primary" id="btnReviewWrongTopic">Ulang materi yang salah dan isi nyawa</button>
@@ -5264,34 +6132,65 @@
     </button>
   </nav>
 
+  <div class="glossary-backdrop no-print" id="glossaryModal" role="dialog" aria-modal="true" aria-labelledby="glossaryTitle">
+    <div class="glossary-panel">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
+        <h2 id="glossaryTitle" style="font-size:20px; font-weight:600;">Glosarium Istilah Jaringan</h2>
+        <button type="button" class="btn btn-sm" id="btnCloseGlossary" aria-label="Tutup glosarium">Tutup</button>
+      </div>
+      <input type="text" id="glossarySearch" class="text-input" placeholder="Cari istilah, misalnya: CIDR, PDU, enkapsulasi, loopback..." aria-label="Cari istilah di glosarium">
+      <div class="glossary-list" id="glossaryList"></div>
+    </div>
+  </div>
+  <div class="term-popover no-print" id="termPopover" role="tooltip" aria-live="polite">
+    <div class="term-popover-title">
+      <span id="termPopoverTitle">Istilah</span>
+      <button type="button" id="termPopoverClose" style="background:transparent; border:none; color:#d1fae5; cursor:pointer; font-size:12px;" aria-label="Tutup definisi">Tutup</button>
+    </div>
+    <div id="termPopoverBody"></div>
+  </div>
+
   <script>
     (function () {
       "use strict";
 
-      const STORAGE_KEY = "uts_komdat_v2";
+      const STORAGE_KEY = "uts_komdat_v3";
 
-      const TAB_ORDER = ["kisi", "router", "ip", "subnet", "kabel", "komdat", "kuis"];
+      const TAB_ORDER = ["kisi", "intro", "komdat", "ip", "subnet", "kabel", "router", "kuis", "cheat"];
 
       const MASCOT_LINES = {
-        kisi: "Pelajari tiap slide di setiap bab agar indikator lingkaran otomatis naik menuju 100%.",
-        router: "Router bekerja di Layer 3 OSI untuk memilih rute terbaik antar jaringan berbeda",
+        kisi: "Mulai dari Bab 00 lalu ikuti urutannya. Lingkaran persen naik otomatis setiap slide dibaca.",
+        intro: "Jaringan itu seperti sistem pos: ada pengirim, penerima, alamat, dan aturan pengiriman.",
+        komdat: "Komunikasi data punya lima komponen. Klik layer OSI atau TCP/IP untuk melihat padanannya.",
         ip: "Coba ketik IP apa saja di detektor untuk melihat biner dan kelas jaringannya",
-        subnet: "Studi kasus default memakai 192.168.100.0/25 persis seperti di modul ujian",
+        subnet: "Studi kasus default memakai 192.168.100.0/25. Ikuti langkah hitungnya pelan-pelan.",
         kabel: "Latih ingatan urutan warna T568A dan T568B lalu uji dengan virtual LAN Tester",
-        komdat: "Klik layer OSI atau TCP/IP untuk melihat padanannya serta simulasi enkapsulasi",
-        kuis: "Selesaikan 12 soal latihan ini untuk menguji kesiapan sebelum UTS"
+        router: "Router bekerja di Layer 3 OSI untuk memilih rute terbaik antar jaringan berbeda",
+        kuis: "Selesaikan semua soal latihan ini untuk menguji kesiapan sebelum UTS",
+        cheat: "Ini ringkasan yang harus dihafal. Tekan Cetak untuk membawanya saat belajar."
       };
 
       const KISI_MODULES = [
         {
-          id: "router",
-          num: "01",
-          title: "Router",
-          summary: "Menghubungkan jaringan berbeda dan menentukan jalur terbaik.",
+          id: "intro",
+          num: "00",
+          title: "Pengantar Jaringan",
+          summary: "Apa itu jaringan, kenapa perlu aturan (protokol), dan istilah dasar.",
           items: [
-            { id: "r1", label: "Definisi router dan operasi Layer 3 OSI" },
-            { id: "r2", label: "Perbedaan Static Routing vs Dynamic Routing (RIP, OSPF)" },
-            { id: "r3", label: "Kabel Roll-Over untuk port Console Router" }
+            { id: "p1", label: "Apa itu jaringan komputer (analogi sistem pos)" },
+            { id: "p2", label: "Kenapa perlu protokol dan istilah dasar: host, paket, frame, header" },
+            { id: "p3", label: "Perangkat penghubung: switch, router, gateway, dan peta bab" }
+          ]
+        },
+        {
+          id: "komdat",
+          num: "01",
+          title: "Proses Komunikasi Data",
+          summary: "Komponen transmisi, arah aliran, OSI, dan TCP/IP.",
+          items: [
+            { id: "d1", label: "Lima komponen utama plus Pesan/Data dan Protokol" },
+            { id: "d2", label: "Arah transmisi: Simplex, Half-Duplex, dan Full-Duplex" },
+            { id: "d3", label: "Model OSI (7 Layer), TCP/IP (4 Layer), Enkapsulasi dan Dekapsulasi" }
           ]
         },
         {
@@ -5312,7 +6211,7 @@
           summary: "Pembagian jaringan memakai CIDR, subnet mask, dan rumus host.",
           items: [
             { id: "s1", label: "Empat elemen: Network, Host Range, Broadcast, Block Size" },
-            { id: "s2", label: "Rumus jumlah subnet (2^x), host valid (2^y - 2), dan 256 - Mask" },
+            { id: "s2", label: "Rumus jumlah subnet, host valid (dikurangi 2), dan 256 dikurangi Mask" },
             { id: "s3", label: "Studi kasus perhitungan /25 (255.255.255.128)" }
           ]
         },
@@ -5328,14 +6227,14 @@
           ]
         },
         {
-          id: "komdat",
+          id: "router",
           num: "05",
-          title: "Proses Komunikasi Data",
-          summary: "Komponen transmisi, arah aliran, OSI, dan TCP/IP.",
+          title: "Router",
+          summary: "Menghubungkan jaringan berbeda dan menentukan jalur terbaik.",
           items: [
-            { id: "d1", label: "Lima komponen utama plus Pesan/Data dan Protokol" },
-            { id: "d2", label: "Arah transmisi: Simplex, Half-Duplex, dan Full-Duplex" },
-            { id: "d3", label: "Model OSI (7 Layer), TCP/IP (4 Layer), Enkapsulasi dan Dekapsulasi" }
+            { id: "r1", label: "Definisi router dan operasi Layer 3 OSI" },
+            { id: "r2", label: "Perbedaan Static Routing vs Dynamic Routing (RIP, OSPF)" },
+            { id: "r3", label: "Kabel Roll-Over untuk port Console Router" }
           ]
         }
       ];
@@ -5363,28 +6262,41 @@
 
       const QUIZ_QUESTIONS = [
         {
-          tab: "router",
-          slideIdx: 0,
-          q: "Pada model referensi OSI, perangkat Router beroperasi penuh pada lapisan apa?",
-          opts: ["Data Link Layer (Layer 2)", "Network Layer (Layer 3)", "Transport Layer (Layer 4)", "Physical Layer (Layer 1)"],
-          ans: 1,
-          exp: "Router bekerja pada Network Layer (Layer 3 OSI) untuk menghubungkan jaringan berbeda dan menentukan jalur terbaik."
-        },
-        {
-          tab: "router",
+          tab: "intro",
           slideIdx: 2,
-          q: "Kabel apa yang digunakan untuk menghubungkan terminal komputer ke port Console Router seperti Cisco?",
-          opts: ["Straight-Through", "Cross-Over", "Roll-Over", "Coaxial"],
-          ans: 2,
-          exp: "Port Console Router menggunakan kabel Roll-Over, di mana susunan pin ujung B merupakan kebalikan penuh dari ujung A."
+          q: "Perangkat mana yang menghubungkan banyak perangkat dalam satu jaringan lokal memakai alamat fisik MAC, sedangkan yang menghubungkan jaringan berbeda memakai alamat IP?",
+          opts: [
+            "Router untuk lokal, Switch untuk antar-jaringan",
+            "Switch untuk jaringan lokal, Router untuk menghubungkan jaringan berbeda",
+            "Keduanya hanya bekerja di kabel Fiber Optic",
+            "Gateway tidak pernah dijalankan oleh Router"
+          ],
+          ans: 1,
+          exp: "Switch menghubungkan host dalam satu jaringan lokal memakai alamat MAC, sedangkan Router menghubungkan jaringan berbeda memakai alamat IP."
         },
         {
-          tab: "router",
+          tab: "komdat",
           slideIdx: 1,
-          q: "Manakah protokol standar yang digunakan oleh metode Dynamic Routing?",
-          opts: ["RIP dan OSPF", "HTTP dan FTP", "ARP dan RARP", "T568A dan T568B"],
-          ans: 0,
-          exp: "Dynamic Routing menghitung rute otomatis memakai algoritma serta protokol standar seperti RIP dan OSPF."
+          q: "Walkie-Talkie merupakan contoh arah transmisi data jenis apa?",
+          opts: ["Simplex (satu arah)", "Half-Duplex (dua arah bergantian)", "Full-Duplex (dua arah bersamaan)", "Broadcast (satu ke semua)"],
+          ans: 1,
+          exp: "Walkie-Talkie memakai mode Half-Duplex karena kedua pihak bisa mengirim dan menerima secara bergantian."
+        },
+        {
+          tab: "komdat",
+          slideIdx: 2,
+          q: "Proses membungkus data dengan header dari layer atas (7) ke layer bawah (1) pada sisi pengirim disebut apa?",
+          opts: ["Dekapsulasi", "Enkapsulasi", "Routing statis", "Krimping"],
+          ans: 1,
+          exp: "Enkapsulasi membungkus data turun dari Layer 7 ke Layer 1 (Data, Segment, Packet, Frame, Bits). Dekapsulasi membukanya kembali di penerima."
+        },
+        {
+          tab: "komdat",
+          slideIdx: 2,
+          q: "Pada Model OSI 7 Layer, lapisan ke-4 (Transport Layer) membungkus data menjadi unit PDU apa?",
+          opts: ["Bits", "Frame", "Packet", "Segment"],
+          ans: 3,
+          exp: "Transport Layer (Layer 4) memecah data menjadi Segment; Network Layer (Layer 3) menjadi Packet; Data Link (Layer 2) menjadi Frame; Physical (Layer 1) menjadi Bits."
         },
         {
           tab: "ip",
@@ -5394,10 +6306,10 @@
             "IP Address di Data Link Layer, MAC Address di Network Layer",
             "IP Address bersifat logika di Network Layer, MAC Address fisik permanen di Data Link Layer",
             "IP Address panjangnya 128 bit tetap, MAC Address 32 bit",
-            "Keduanya bekerja hanya di kabel Fiber Optic"
+            "Keduanya tidak dipakai saat mengirim paket"
           ],
           ans: 1,
-          exp: "IP Address adalah alamat logika perangkat di Network Layer, sedangkan MAC Address adalah alamat fisik permanen kartu jaringan di Data Link Layer."
+          exp: "IP Address adalah alamat logika perangkat di Layer 3 (bisa berubah mengikuti jaringan), sedangkan MAC Address adalah alamat fisik permanen kartu jaringan di Layer 2."
         },
         {
           tab: "ip",
@@ -5410,18 +6322,23 @@
         {
           tab: "ip",
           slideIdx: 1,
-          q: "Alamat 192.168.10.5 termasuk kelas IPv4 apa dengan subnet mask default berapa?",
-          opts: ["Kelas A, 255.0.0.0", "Kelas B, 255.255.0.0", "Kelas C, 255.255.255.0", "Kelas C, 255.255.0.0"],
-          ans: 2,
-          exp: "Oktet pertama 192 berada pada rentang 192 - 223 (Kelas C) dengan Network ID di oktet A.B.C dan mask default 255.255.255.0."
+          q: "Manakah rentang Kelas A yang valid untuk host biasa serta rentang IP Private Kelas B yang benar?",
+          opts: [
+            "Kelas A 1-126 (127 loopback), Private Kelas B 172.16.0.0 - 172.31.255.255",
+            "Kelas A 1-128, Private Kelas B 172.16.0.0 - 172.30.255.255",
+            "Kelas A 128-191, Private Kelas B 10.0.0.0 - 10.255.255.255",
+            "Kelas A 192-223, Private Kelas B 192.168.0.0 - 192.168.255.255"
+          ],
+          ans: 0,
+          exp: "Kelas A untuk host berada di 1-126 (127.x adalah loopback), dan blok Private Kelas B adalah 172.16.0.0 sampai 172.31.255.255."
         },
         {
           tab: "subnet",
           slideIdx: 1,
-          q: "Pada perhitungan subnetting /25 (subnet mask 255.255.255.128), berapa jumlah host valid per subnet dan block size-nya?",
+          q: "Hitung subnetting /25 (subnet mask 255.255.255.128): berapa jumlah host valid per subnet dan berapa Block Size-nya?",
           opts: ["62 host valid dan block size 64", "126 host valid dan block size 128", "128 host valid dan block size 126", "254 host valid dan block size 256"],
           ans: 1,
-          exp: "Langkah 1: Hitung sisa bit host y = 32 − 25 = 7 bit. Langkah 2: Jumlah host valid = 2⁷ − 2 = 128 − 2 = 126 host. Langkah 3: Oktet mask terakhir bernilai 128, maka Block Size = 256 − 128 = 128."
+          exp: "Langkah 1: Sisa bit host y = 32 − 25 = 7 bit. Langkah 2: Host valid = 2⁷ − 2 = 128 − 2 = 126 host. Langkah 3: Block Size = 256 − 128 = 128."
         },
         {
           tab: "subnet",
@@ -5429,7 +6346,33 @@
           q: "Untuk jaringan 192.168.100.0/25, berapakah Broadcast Address dari Subnet 0?",
           opts: ["192.168.100.126", "192.168.100.127", "192.168.100.128", "192.168.100.255"],
           ans: 1,
-          exp: "Langkah 1: Block Size /25 = 256 − 128 = 128, sehingga Subnet 0 mulai dari .0 dan Subnet 1 mulai dari .128. Langkah 2: Broadcast Subnet 0 adalah IP sebelum Subnet 1 (.128 − 1) = 192.168.100.127."
+          exp: "Langkah 1: Block Size /25 = 256 − 128 = 128, sehingga Subnet 0 mulai dari .0 dan Subnet 1 mulai dari .128. Langkah 2: Broadcast Subnet 0 = .128 − 1 = 192.168.100.127."
+        },
+        {
+          tab: "subnet",
+          slideIdx: 1,
+          q: "Diketahui host 192.168.1.70/26 (mask 255.255.255.192). Berapakah Network Address dan Broadcast Address blok tempat .70 berada?",
+          opts: [
+            "Network 192.168.1.0 dan Broadcast 192.168.1.63",
+            "Network 192.168.1.64 dan Broadcast 192.168.1.127",
+            "Network 192.168.1.64 dan Broadcast 192.168.1.126",
+            "Network 192.168.1.128 dan Broadcast 192.168.1.191"
+          ],
+          ans: 1,
+          exp: "Langkah 1: Block Size /26 = 256 − 192 = 64, kelipatan blok: 0, 64, 128, 192. Langkah 2: Angka 70 berada di antara 64 dan 127, maka Network = 192.168.1.64 dan Broadcast = 192.168.1.127."
+        },
+        {
+          tab: "subnet",
+          slideIdx: 1,
+          q: "Pada notasi /27 (subnet mask 255.255.255.224), berapakah Block Size dan jumlah host valid per subnet?",
+          opts: [
+            "Block size 64 dan 62 host valid",
+            "Block size 32 dan 30 host valid",
+            "Block size 32 dan 32 host valid",
+            "Block size 16 dan 14 host valid"
+          ],
+          ans: 1,
+          exp: "Langkah 1: Block Size = 256 − 224 = 32. Langkah 2: Sisa bit host y = 32 − 27 = 5 bit, maka host valid = 2⁵ − 2 = 32 − 2 = 30 host."
         },
         {
           tab: "kabel",
@@ -5437,7 +6380,7 @@
           q: "Susunan kabel UTP Cross-Over menukar pin mana saja pada kedua ujung konektor RJ-45?",
           opts: ["Pin 1 dengan 8 dan 2 dengan 7", "Pin 1 dengan 3 dan 2 dengan 6", "Pin 4 dengan 5 dan 7 dengan 8", "Semua pin 1 sampai 8 dibalik"],
           ans: 1,
-          exp: "Langkah 1: Ujung A memakai T568B dan Ujung B memakai T568A. Langkah 2: Pin kirim TX (1, 2) ditukar ke pin terima RX (3, 6) untuk menghubungkan perangkat setara seperti PC ke PC."
+          exp: "Ujung A memakai T568B dan ujung B memakai T568A, sehingga pin kirim TX (1, 2) ditukar ke pin terima RX (3, 6) untuk perangkat sejenis seperti PC ke PC."
         },
         {
           tab: "kabel",
@@ -5453,20 +6396,28 @@
           exp: "Pada standar T568B, Pin 1 adalah Putih-Oranye, Pin 2 Oranye, dan Pin 3 Putih-Hijau."
         },
         {
-          tab: "komdat",
-          slideIdx: 1,
-          q: "Walkie-Talkie merupakan contoh arah transmisi data jenis apa?",
-          opts: ["Simplex (satu arah)", "Half-Duplex (dua arah bergantian)", "Full-Duplex (dua arah bersamaan)", "Broadcast (satu ke semua)"],
+          tab: "router",
+          slideIdx: 0,
+          q: "Pada model referensi OSI, perangkat Router beroperasi penuh pada lapisan apa?",
+          opts: ["Data Link Layer (Layer 2)", "Network Layer (Layer 3)", "Transport Layer (Layer 4)", "Physical Layer (Layer 1)"],
           ans: 1,
-          exp: "Walkie-Talkie menggunakan mode Half-Duplex karena kedua pihak bisa mengirim dan menerima secara bergantian."
+          exp: "Router bekerja pada Network Layer (Layer 3 OSI) untuk membaca alamat IP dan memilih jalur terbaik antar jaringan berbeda."
         },
         {
-          tab: "komdat",
+          tab: "router",
+          slideIdx: 1,
+          q: "Manakah protokol standar yang digunakan oleh metode Dynamic Routing?",
+          opts: ["RIP dan OSPF", "HTTP dan FTP", "T568A dan T568B", "Simplex dan Full-Duplex"],
+          ans: 0,
+          exp: "Dynamic Routing menghitung rute otomatis memakai algoritma serta protokol standar seperti RIP dan OSPF."
+        },
+        {
+          tab: "router",
           slideIdx: 2,
-          q: "Proses membungkus data dari layer atas ke layer bawah pada sisi pengirim disebut apa?",
-          opts: ["Dekapsulasi", "Enkapsulasi", "Routing statis", "Krimping"],
-          ans: 1,
-          exp: "Langkah 1 (Enkapsulasi di pengirim): Data (L7-L5) dibungkus menjadi Segment (L4), Packet (L3), Frame (L2), lalu Bits (L1). Langkah 2 (Dekapsulasi di penerima): membuka lapis demi lapis dari Layer 1 ke Layer 7."
+          q: "Kabel apa yang digunakan untuk menghubungkan terminal komputer ke port Console Router seperti Cisco?",
+          opts: ["Straight-Through", "Cross-Over", "Roll-Over", "Coaxial"],
+          ans: 2,
+          exp: "Port Console Router menggunakan kabel Roll-Over, di mana susunan pin ujung B merupakan kebalikan penuh dari ujung A."
         }
       ];
 
@@ -5478,7 +6429,10 @@
           quests: {},
           visitedSlides: {},
           games: { routerBest: 0, ipBest: 0, subnetBest: 0, crimpBestMs: 0, osiBestMs: 0 },
-          quizTopicBest: { router: 0, ip: 0, subnet: 0, kabel: 0, komdat: 0 },
+          quizTopicBest: { intro: 0, komdat: 0, ip: 0, subnet: 0, kabel: 0, router: 0 },
+          chapterChecksPassed: { komdat: false, ip: false, subnet: false, kabel: false, router: false },
+          gameDifficulty: "mudah",
+          reducedMotion: false,
           xp: 0,
           hearts: 5,
           streak: 0,
@@ -5490,7 +6444,7 @@
           activeTab: "kisi"
         };
         try {
-          const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("uts_komdat_v1");
+          const raw = localStorage.getItem(STORAGE_KEY);
           if (raw) {
             const p = JSON.parse(raw);
             return {
@@ -5501,6 +6455,9 @@
               visitedSlides: p.visitedSlides || {},
               games: Object.assign({}, def.games, p.games || {}),
               quizTopicBest: Object.assign({}, def.quizTopicBest, p.quizTopicBest || {}),
+              chapterChecksPassed: Object.assign({}, def.chapterChecksPassed, p.chapterChecksPassed || {}),
+              gameDifficulty: ["mudah", "normal", "menantang"].includes(p.gameDifficulty) ? p.gameDifficulty : "mudah",
+              reducedMotion: Boolean(p.reducedMotion),
               xp: Number(p.xp) || 0,
               hearts: p.hearts !== undefined ? Math.max(0, Math.min(5, Number(p.hearts))) : 5,
               streak: Number(p.streak) || 0,
@@ -5836,11 +6793,11 @@
 
       let toastTimer = null;
       const CHAPTER_META = [
-        { id: "router", label: "01 Router dan Konsep Routing" },
+        { id: "komdat", label: "01 Proses Komunikasi Data" },
         { id: "ip", label: "02 Pengalamatan IP Address" },
         { id: "subnet", label: "03 Teknik Perhitungan Subnetting" },
         { id: "kabel", label: "04 Media Transmisi dan Kabel LAN" },
-        { id: "komdat", label: "05 Proses Komunikasi Data" }
+        { id: "router", label: "05 Router dan Konsep Routing" }
       ];
       let sessionWrongTopics = [];
       let lastWrongTopic = null;
@@ -6084,11 +7041,12 @@
       }
 
       const QUEST_NODES = [
-        { id: "router", num: "01", title: "Router 3D", xp: "+25 XP", tab: "router" },
+        { id: "intro", num: "00", title: "Pengantar", xp: "+15 XP", tab: "intro" },
+        { id: "komdat", num: "01", title: "Komunikasi 3D", xp: "+25 XP", tab: "komdat" },
         { id: "ip", num: "02", title: "IP dan LAN 3D", xp: "+25 XP", tab: "ip" },
         { id: "subnet", num: "03", title: "Subnetting", xp: "+25 XP", tab: "subnet" },
         { id: "kabel", num: "04", title: "Kabel RJ-45 3D", xp: "+35 XP", tab: "kabel" },
-        { id: "komdat", num: "05", title: "Komunikasi 3D", xp: "+25 XP", tab: "komdat" },
+        { id: "router", num: "05", title: "Router 3D", xp: "+25 XP", tab: "router" },
         { id: "kuis", num: "Boss", title: "Kuis UTS", xp: "+30 XP", tab: "kuis" }
       ];
 
@@ -6133,7 +7091,7 @@
           wrap.appendChild(xp);
           trail.appendChild(wrap);
         });
-        if (countLbl) countLbl.textContent = doneCount + " / 6 misi selesai";
+        if (countLbl) countLbl.textContent = doneCount + " / " + QUEST_NODES.length + " misi selesai";
       }
 
       const ARCADE_GAMES = [
@@ -6145,27 +7103,30 @@
       ];
 
       const chapterSubtabs = {
-        router: "materi",
+        intro: "materi",
+        komdat: "materi",
         ip: "materi",
         subnet: "materi",
         kabel: "materi",
-        komdat: "materi"
+        router: "materi"
       };
 
       const SLIDE_TO_KISI = {
-        router: ["r1", "r2", "r3"],
+        intro: ["p1", "p2", "p3"],
+        komdat: ["d1", "d2", "d3"],
         ip: ["i1", "i2", "i3"],
         subnet: ["s1", "s2", "s3"],
         kabel: ["k1", "k2", "k3"],
-        komdat: ["d1", "d2", "d3"]
+        router: ["r1", "r2", "r3"]
       };
 
       const chapterSlideIdx = {
-        router: 0,
+        intro: 0,
+        komdat: 0,
         ip: 0,
         subnet: 0,
         kabel: 0,
-        komdat: 0
+        router: 0
       };
 
       function syncSlideProgress(tabId, idx) {
@@ -6186,6 +7147,7 @@
         }
         if (kisiList.every((k) => Boolean(state.checks[k]))) {
           state.doneTabs[tabId] = true;
+          if (tabId === "intro") completeQuest("intro", 15, "Pengantar jaringan selesai dibaca");
         }
         saveState();
         renderKisiGrid();
@@ -6197,38 +7159,44 @@
       }
 
       const STORY_CHAIN = [
-        { id: "router", label: "01 Router (L3)" },
+        { id: "intro", label: "00 Pengantar" },
+        { id: "komdat", label: "01 Komunikasi Data (L1-L7)" },
         { id: "ip", label: "02 IP Address (L3)" },
         { id: "subnet", label: "03 Subnetting (L3)" },
         { id: "kabel", label: "04 Kabel LAN (L1)" },
-        { id: "komdat", label: "05 Komunikasi Data (L1-L7)" }
+        { id: "router", label: "05 Router (L3)" }
       ];
 
       const STORY_BRIDGES = {
-        router: [
-          "Awal hierarki jaringan: Router bekerja di Layer 3 (Network) sebagai pengatur lalu lintas antar-jaringan berbeda. Coba kirim paket pada ilustrasi interaktif di bawah, lalu lanjutkan dengan 4 langkah cara kerja Router.",
-          "Dari konsep Layer 3 tadi, Router memilih jalur secara manual (Static) atau otomatis (Dynamic RIP/OSPF). Uji putuskan kabel atas di panggung 3D untuk melihat adaptasi rutenya sebelum lanjut ke Slide 3.",
-          "Selain jalur data antar-jaringan, administrator mengonfigurasi Router lewat port Console dengan kabel Roll-Over yang membalik penuh pin 1 sampai 8. Selanjutnya di Bab 02 kita bedah alamat IP yang dibaca Router."
-        ],
-        ip: [
-          "Lanjutan dari Bab 01 Router: alamat IP adalah identitas logika Layer 3 yang dibaca Router di tiap persimpangan jaringan. Klik setiap oktet di ilustrasi lalu uji penjumlahan bobot 8 bit di peraga bawah.",
-          "Setelah memahami susunan oktet biner, alamat IPv4 dikelompokkan menjadi Kelas A, B, C dan rentang IP Private agar jaringan lokal tertata. Berikutnya di Slide 3 kita lihat cara paket dikirim secara Unicast vs Broadcast.",
-          "IP dan kelasnya tadi dipakai pengirim untuk memilih satu tujuan spesifik (Unicast) atau seluruh host dalam satu jaringan (Broadcast). Di Bab 03 nanti kita akan memecah ruang IP tersebut lewat Subnetting."
-        ],
-        subnet: [
-          "Menggunakan IP Address dari Bab 02, Subnetting membagi satu jaringan besar menjadi sub-jaringan lebih efisien agar trafik Broadcast tidak menumpuk. Coba pemotong blok /24 sampai /27 di bawah ini.",
-          "Setelah mengenal Network Address, Host Range, Broadcast, dan Block Size, mari ikuti panduan hitung langkah demi langkah memakai simbol kali, bagi, tambah, kurang hingga paham sebelum membuka kalkulator penuh.",
-          "Kuasai empat langkah hitung tadi secara langsung di Kalkulator Subnetting ini. Begitu penomoran jaringan Layer 3 selesai dirancang, di Bab 04 kita turun ke lapisan fisik Layer 1 yaitu media Kabel LAN."
-        ],
-        kabel: [
-          "Turun dari alamat logika Layer 3 (Bab 01-03) ke media fisik Layer 1: paket data ber-IP hanya bisa berjalan jika ada jalur fisik Coaxial, UTP/STP, atau Fiber Optic. Klik jenis kabel di bawah untuk melihat perbedaan fisiknya.",
-          "Setelah mengenal anatomi kabel di Slide 1, kabel UTP disusun menjadi Straight-Through, Cross-Over, atau Roll-Over (yang kita pakai untuk Console Router di Bab 01) sesuai urutan pin T568A dan T568B.",
-          "Semua urutan warna pin dari Slide 2 dapat diperiksa ujung A ke ujung B dalam mode 2D maupun 3D sebelum kita merangkai semuanya dalam sistem utuh 5 komponen dan 7 lapis OSI di Bab 05."
+        intro: [
+          "Selamat datang. Sebelum rumus dan kabel, pahami dulu jaringan lewat sistem pos: ada pengirim, penerima, alamat, dan aturan pengiriman.",
+          "Setelah paham analogi pos, kenali istilah dasarnya: host, paket, frame, header, dan protokol. Istilah ini dipakai di semua bab berikutnya.",
+          "Terakhir, kenali perangkat penghubung: switch, router, dan gateway. Setelah itu lanjut ke Bab 01 untuk melihat bagaimana data benar-benar dikirim."
         ],
         komdat: [
-          "Penyatuan seluruh materi sebelumnya: komunikasi data menggabungkan sumber, media fisik kabel (Bab 04), serta alamat dan aturan protokol (Bab 01-03) ke dalam arah transmisi Simplex, Half-Duplex, dan Full-Duplex.",
-          "Setiap pengiriman paket nyata selalu mengalir berurutan melewati Source, Transmitter, Media Transmisi, Receiver, sampai Destination sesuai jenis aliran sinyalnya. Tekan Jalankan simulasi alur untuk menyaksikannya.",
-          "Seluruh konsep dari Bab 01 sampai 04 dipetakan hierarkis dalam Model OSI 7 Layer dan TCP/IP 4 Layer: Layer 1 untuk Kabel/Bits, Layer 2 untuk MAC/Frame, dan Layer 3 untuk IP serta Router/Packet."
+          "Bab pertama setelah pengantar: komunikasi data selalu punya lima komponen, yaitu pengirim, pemancar, media, penerima, dan tujuan. Klik ilustrasi untuk melihat aliran pesannya.",
+          "Setelah tahu komponennya, lihat arah alirannya: Simplex, Half-Duplex, atau Full-Duplex. Jalankan simulasi alur untuk melihat bedanya.",
+          "Agar pengiriman rapi, pekerjaan dibagi menjadi lapisan: OSI 7 layer dan TCP/IP 4 layer. Berikutnya di Bab 02 kita bahas alamat IP yang dipakai di Layer 3."
+        ],
+        ip: [
+          "Lanjutan dari Bab 01: data butuh alamat tujuan agar sampai. Alamat itu disebut IP Address dan tersusun dari 4 oktet. Klik setiap oktet untuk melihat bentuk binernya.",
+          "Setelah memahami oktet biner, alamat IPv4 dikelompokkan menjadi Kelas A, B, C dan rentang IP Private agar jaringan lokal tertata.",
+          "IP dan kelasnya dipakai pengirim untuk memilih satu tujuan (Unicast) atau semua host dalam satu jaringan (Broadcast). Di Bab 03 kita pecah jaringan itu dengan Subnetting."
+        ],
+        subnet: [
+          "Memakai IP Address dari Bab 02, Subnetting membagi satu jaringan besar menjadi jaringan-jaringan kecil agar lalu lintas Broadcast tidak menumpuk. Coba pemotong blok /24 sampai /27.",
+          "Setelah mengenal Network Address, Host Range, Broadcast, dan Block Size, ikuti panduan hitung langkah demi langkah sebelum membuka kalkulator penuh.",
+          "Kuasai empat langkah hitung tadi di Kalkulator Subnetting. Setelah alamat jaringan selesai dirancang, di Bab 04 kita bahas jalur fisiknya yaitu kabel LAN."
+        ],
+        kabel: [
+          "Alamat dan subnet hanya berguna jika ada jalur fisik. Di Layer 1, data berjalan lewat Coaxial, UTP/STP, atau Fiber Optic. Klik jenis kabel untuk melihat perbedaannya.",
+          "Setelah mengenal anatomi kabel, UTP disusun menjadi Straight-Through, Cross-Over, atau Roll-Over sesuai urutan pin T568A dan T568B.",
+          "Periksa urutan warna pin dari ujung A ke ujung B pada mode 2D maupun 3D. Setelah kabel siap, di Bab 05 kita lihat Router yang menghubungkan jaringan berbeda."
+        ],
+        router: [
+          "Bab terakhir: Router memakai konsep layer OSI (Bab 01), IP (Bab 02), subnet (Bab 03), dan kabel (Bab 04). Router bekerja di Layer 3 untuk menghubungkan jaringan berbeda.",
+          "Dari konsep Layer 3 tadi, Router memilih jalur secara manual (Static) atau otomatis (Dynamic RIP/OSPF). Putuskan kabel atas di panggung 3D untuk melihat Router mencari jalur lain.",
+          "Admin mengatur Router lewat port Console memakai kabel Roll-Over yang membalik pin 1 sampai 8. Setelah ini, uji pemahamanmu di Kuis UTS."
         ]
       };
 
@@ -6249,7 +7217,7 @@
           <div class="story-guide-row">
             <div class="budi-mini-wrap">${BUDI_MINI_SVG}</div>
             <div style="flex:1; min-width:0;">
-              <span class="story-budi-badge">Arahan Router Buddy (Langkah ${slideIdx + 1}/3)</span>
+              <span class="story-budi-badge">Arahan Router Buddy (Langkah ${slideIdx + 1}/${(STORY_BRIDGES[tabId] || []).length || 3})</span>
               <p class="story-text" id="storyBudiTip-${tabId}">${tipText}</p>
             </div>
           </div>
@@ -6271,7 +7239,8 @@
       function setChapterSlide(tabId, idx, opts) {
         if (!SLIDE_TO_KISI[tabId]) return;
         const o = opts || {};
-        const clamped = Math.max(0, Math.min(2, Number(idx) || 0));
+        const lastIdx = SLIDE_TO_KISI[tabId].length - 1;
+        const clamped = Math.max(0, Math.min(lastIdx, Number(idx) || 0));
         chapterSlideIdx[tabId] = clamped;
 
         document.querySelectorAll(`[data-slide-ch="${tabId}"]`).forEach((el) => {
@@ -6283,9 +7252,9 @@
           btn.classList.toggle("is-visited", Boolean(state.visitedSlides[tabId + "_" + bIdx]) || bIdx === clamped);
         });
         const countEl = document.querySelector(`[data-slide-count="${tabId}"]`);
-        if (countEl) countEl.textContent = "Slide " + (clamped + 1) + " / 3";
+        if (countEl) countEl.textContent = "Slide " + (clamped + 1) + " / " + (lastIdx + 1);
         const fillEl = document.querySelector(`[data-slide-fill="${tabId}"]`);
-        if (fillEl) fillEl.style.transform = "scaleX(" + ((clamped + 1) / 3).toFixed(4) + ")";
+        if (fillEl) fillEl.style.transform = "scaleX(" + ((clamped + 1) / (lastIdx + 1)).toFixed(4) + ")";
 
         const prevBtn = document.querySelector(`[data-slide-prev="${tabId}"]`);
         const nextBtn = document.querySelector(`[data-slide-next="${tabId}"]`);
@@ -6295,13 +7264,16 @@
           prevBtn.style.display = clamped === 0 ? "none" : "";
         }
         if (nextBtn) {
-          nextBtn.disabled = clamped === 2;
-          nextBtn.style.display = clamped === 2 ? "none" : "";
+          nextBtn.disabled = clamped === lastIdx;
+          nextBtn.style.display = clamped === lastIdx ? "none" : "";
         }
         if (goPlayBtn) {
-          goPlayBtn.classList.toggle("btn-primary", clamped === 2);
+          goPlayBtn.classList.toggle("btn-primary", clamped === lastIdx);
         }
+        const finishBtn = document.querySelector(`[data-slide-finish="${tabId}"]`);
+        if (finishBtn) finishBtn.classList.toggle("btn-primary", clamped === lastIdx);
         renderStoryBridge(tabId, clamped);
+        renderWhereAmI();
 
         if (!o.skipSync && state.activeTab === tabId && chapterSubtabs[tabId] === "materi") {
           syncSlideProgress(tabId, clamped);
@@ -6338,6 +7310,7 @@
 
       function setChapterSubtab(tabId, sub) {
         if (!chapterSubtabs[tabId]) return;
+        if (tabId === "intro") sub = "materi";
         chapterSubtabs[tabId] = sub === "play" ? "play" : "materi";
         document.querySelectorAll(`[data-chapter-tabs="${tabId}"] .seg-btn`).forEach((btn) => {
           btn.classList.toggle("is-active", btn.dataset.sub === chapterSubtabs[tabId]);
@@ -6364,6 +7337,7 @@
           window.__UTS_3D_MANAGER__.refresh();
         }
         renderGameContextStrips();
+        renderWhereAmI();
         syncMobileDock();
       }
 
@@ -6423,6 +7397,32 @@
         renderKisiGrid();
       }
 
+      function renderWhereAmI() {
+        const txt = document.getElementById("whereAmIText");
+        const fill = document.getElementById("whereAmIFill");
+        const pctEl = document.getElementById("whereAmIPct");
+        if (!txt) return;
+        const tab = state.activeTab;
+        const mod = KISI_MODULES.find((m) => m.id === tab);
+        if (mod) {
+          const sub = chapterSubtabs[tab] === "play" ? "Mini-Game" : ("Slide " + ((chapterSlideIdx[tab] || 0) + 1) + " dari " + mod.items.length);
+          const doneCount = mod.items.filter((it) => Boolean(state.checks[it.id])).length;
+          const ratio = mod.items.length ? (doneCount / mod.items.length) : 0;
+          txt.textContent = "Kisi-kisi > Bab " + mod.num + ": " + mod.title + " > " + sub;
+          if (fill) fill.style.transform = "scaleX(" + ratio.toFixed(4) + ")";
+          if (pctEl) pctEl.textContent = Math.round(ratio * 100) + "%";
+          return;
+        }
+        const totalItems = KISI_MODULES.reduce((acc, m) => acc + m.items.length, 0);
+        const checkedItems = KISI_MODULES.reduce((acc, m) => acc + m.items.filter((it) => Boolean(state.checks[it.id])).length, 0);
+        const ratio = totalItems ? (checkedItems / totalItems) : 0;
+        if (tab === "kuis") txt.textContent = "Kisi-kisi > Kuis Cepat UTS";
+        else if (tab === "cheat") txt.textContent = "Kisi-kisi > Cheat sheet UTS";
+        else txt.textContent = "Beranda Kisi-kisi UTS";
+        if (fill) fill.style.transform = "scaleX(" + ratio.toFixed(4) + ")";
+        if (pctEl) pctEl.textContent = Math.round(ratio * 100) + "%";
+      }
+
       function switchTab(tabId) {
         if (!TAB_ORDER.includes(tabId)) return;
         state.activeTab = tabId;
@@ -6441,6 +7441,7 @@
           setChapterSlide(tabId, chapterSlideIdx[tabId] || 0);
         }
         setMascotSpeech(MASCOT_LINES[tabId]);
+        renderWhereAmI();
         syncMobileDock();
         if (window.__UTS_3D_MANAGER__) {
           window.__UTS_3D_MANAGER__.setActiveTab(tabId);
@@ -6463,7 +7464,7 @@
         const checkedItems = KISI_MODULES.reduce((acc, m) => {
           return acc + m.items.filter((it) => Boolean(state.checks[it.id])).length;
         }, 0);
-        const doneMods = ["router", "ip", "subnet", "kabel", "komdat"].filter((id) => Boolean(state.doneTabs[id])).length;
+        const doneMods = KISI_MODULES.filter((m) => Boolean(state.doneTabs[m.id])).length;
         const ratio = checkedItems / totalItems;
         const pct = Math.round(ratio * 100);
 
@@ -6472,7 +7473,7 @@
         document.getElementById("sidebarBar").style.transform = "scaleX(" + ratio + ")";
         document.getElementById("sidebarCount").textContent = checkedItems + " dari " + totalItems + " slide selesai";
 
-        document.getElementById("statModulesDone").textContent = doneMods + " / 5";
+        document.getElementById("statModulesDone").textContent = doneMods + " / " + KISI_MODULES.length;
         document.getElementById("statChecklistDone").textContent = checkedItems + " / " + totalItems;
         document.getElementById("statBestQuiz").textContent = state.bestQuiz + " / " + QUIZ_QUESTIONS.length;
 
@@ -6489,12 +7490,12 @@
         if (cTitle) {
           cTitle.textContent = nextTarget
             ? ("Bab " + nextTarget.mod.num + ": " + nextTarget.mod.title)
-            : "Semua 5 Bab Kisi-Kisi Selesai";
+            : "Semua Bab Kisi-Kisi Selesai";
         }
         if (cSub) {
           cSub.textContent = nextTarget
-            ? ("Slide " + (nextTarget.slideIdx + 1) + " dari 3: " + nextTarget.mod.items[nextTarget.slideIdx].label)
-            : "Lanjut uji kesiapan penuh di Kuis UTS 12 soal.";
+            ? ("Slide " + (nextTarget.slideIdx + 1) + " dari " + nextTarget.mod.items.length + ": " + nextTarget.mod.items[nextTarget.slideIdx].label)
+            : "Lanjut uji kesiapan penuh di Kuis UTS (" + QUIZ_QUESTIONS.length + " soal).";
         }
         if (cFill) cFill.style.transform = "scaleX(" + ratio + ")";
         if (cPct) cPct.textContent = pct + "%";
@@ -6632,7 +7633,7 @@
             switchTab(mod.id);
             setChapterSubtab(mod.id, "play");
           });
-          mainCol.appendChild(branch);
+          if (gameInfo) mainCol.appendChild(branch);
 
           card.appendChild(mainCol);
           container.appendChild(card);
@@ -6674,6 +7675,7 @@
         const chipsWrap = qMain.querySelector("#kisiQuizChips");
         KISI_MODULES.forEach((mod) => {
           const qTotal = QUIZ_QUESTIONS.filter((q) => q.tab === mod.id).length;
+          if (!qTotal) return;
           const qBest = Math.min(qTotal, Number((state.quizTopicBest && state.quizTopicBest[mod.id]) || 0));
           const chip = document.createElement("button");
           chip.type = "button";
@@ -6731,7 +7733,7 @@
               return;
             }
             const nextT = findNextLearningTarget();
-            const ch = chapterSubtabs[state.activeTab] ? state.activeTab : (nextT ? nextT.mod.id : "router");
+            const ch = chapterSubtabs[state.activeTab] ? state.activeTab : (nextT ? nextT.mod.id : "komdat");
             if (kind === "materi") {
               setChapterSubtab(ch, "materi");
               switchTab(ch);
@@ -6751,6 +7753,13 @@
         });
       }
       document.getElementById("btnQuickQuiz").addEventListener("click", () => switchTab("kuis"));
+      const btnPrintCheat = document.getElementById("btnPrintCheat");
+      if (btnPrintCheat) {
+        btnPrintCheat.addEventListener("click", () => {
+          SoundFX.playClick();
+          if (window.print) window.print();
+        });
+      }
       document.querySelectorAll("[data-mark-done]").forEach((btn) => {
         btn.addEventListener("click", () => {
           const id = btn.dataset.markDone;
@@ -6768,7 +7777,8 @@
         state.quests = {};
         state.visitedSlides = {};
         state.games = { routerBest: 0, ipBest: 0, subnetBest: 0, crimpBestMs: 0, osiBestMs: 0 };
-        state.quizTopicBest = { router: 0, ip: 0, subnet: 0, kabel: 0, komdat: 0 };
+        state.quizTopicBest = { intro: 0, komdat: 0, ip: 0, subnet: 0, kabel: 0, router: 0 };
+        state.chapterChecksPassed = { komdat: false, ip: false, subnet: false, kabel: false, router: false };
         state.xp = 0;
         state.hearts = 5;
         state.streak = 0;
@@ -6779,6 +7789,7 @@
         renderProgress();
         renderGameHud();
         renderQuestPath();
+        ["komdat", "ip", "subnet", "kabel", "router"].forEach((ch) => renderChapterCheckGate(ch));
         renderArcadeHub();
         SoundFX.playClick();
         setMascotSpeech("Progres belajar, misi, dan skor kuis sudah diatur ulang", "idle");
@@ -6809,7 +7820,7 @@
         const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : "";
         if (tag === "input" || tag === "textarea") return;
         const idx = Number(e.key);
-        if (idx >= 1 && idx <= 7) {
+        if (idx >= 1 && idx <= TAB_ORDER.length) {
           switchTab(TAB_ORDER[idx - 1]);
         }
       });
@@ -6994,7 +8005,7 @@
       document.getElementById("btnSendRouterPacket").addEventListener("click", () => {
         SoundFX.playPacketWhoosh();
         if (topLinkBroken && routerMode === "dynamic") {
-          completeQuest("router", 25, "Paket dialihkan lewat Router C, misi Bab 01 selesai");
+          completeQuest("router", 25, "Paket dialihkan lewat Router C, misi Bab 05 selesai");
         }
         const pauseBtn = document.getElementById("btnPauseRouter");
         if (lab3D.router && lab3D.router.ready) {
@@ -7032,7 +8043,7 @@
         btnStepRouterEl.addEventListener("click", () => {
           SoundFX.playClick();
           if (topLinkBroken && routerMode === "dynamic") {
-            completeQuest("router", 25, "Paket dialihkan lewat Router C, misi Bab 01 selesai");
+            completeQuest("router", 25, "Paket dialihkan lewat Router C, misi Bab 05 selesai");
           }
           if (lab3D.router && lab3D.router.ready) {
             const active = lab3D.router.stepNext();
@@ -7092,7 +8103,17 @@
         let mask = "Tidak ada default";
         let netPos = "Multicast / Eksperimental";
 
-        if (a <= 127) {
+        if (a === 0) {
+          cls = "Cadangan (0.x)";
+          netOctets = 1;
+          mask = "Tidak untuk host";
+          netPos = "Jaringan default";
+        } else if (a === 127) {
+          cls = "Loopback (127.x)";
+          netOctets = 1;
+          mask = "255.0.0.0";
+          netPos = "Uji perangkat lokal";
+        } else if (a <= 126) {
           cls = "Kelas A";
           netOctets = 1;
           mask = "255.0.0.0";
@@ -7118,7 +8139,7 @@
         } else if (a === 172 && b >= 16 && b <= 31) {
           scope = "Private (Kelas B)";
         } else if (a === 172 && b === 32) {
-          scope = "Public (RFC 1918) / Private di slide";
+          scope = "Public (di luar Private B)";
           rfcMismatch = true;
         } else if (a === 192 && b === 168) {
           scope = "Private (Kelas C)";
@@ -7126,8 +8147,8 @@
 
         if (a === 0 || a === 127) {
           reservedNote = a === 127
-            ? "Oktet pertama 127 masuk rentang 0 - 127 di tabel kelas, namun secara teknis dipakai sebagai alamat loopback (seperti 127.0.0.1)."
-            : "Oktet pertama 0 masuk rentang 0 - 127 di tabel kelas, namun secara teknis dicadangkan untuk jaringan default.";
+            ? "Alamat 127.x.x.x (misalnya 127.0.0.1) adalah loopback yang selalu menunjuk ke perangkat kamu sendiri, bukan Kelas A biasa."
+            : "Oktet pertama 0 dicadangkan khusus untuk menandai jaringan default.";
         }
 
         return { valid: true, nums, cls, netOctets, mask, netPos, scope, rfcMismatch, reservedNote };
@@ -7177,7 +8198,7 @@
 
         if (res.rfcMismatch) {
           questProgress.ip17232 = true;
-          alertBox.innerHTML = `<div class="callout-note"><span><strong>Perhatian batas Kelas B Private:</strong> Pada slide PDF tertulis 172.16.0.0 - 172.32.255.255, sehingga 172.32.x.x tampak masuk rentang slide. Namun menurut standar resmi RFC 1918 (/12), blok Private Kelas B berhenti di 172.31.255.255 dan 172.32.0.1 sudah termasuk IP Public.</span></div>`;
+          alertBox.innerHTML = `<div class="box-awas"><span class="box-tag">Awas salah kaprah</span><span>172.32.0.1 adalah IP Public karena rentang Private Kelas B berhenti di 172.31.255.255.</span></div>`;
         } else if (res.reservedNote) {
           alertBox.innerHTML = `<div class="callout-teal"><span>${res.reservedNote}</span></div>`;
         }
@@ -8376,7 +9397,7 @@
           if (q.tab === tabId && quizResults[idx] === "correct") topicCorrect++;
         });
         if (!state.quizTopicBest) {
-          state.quizTopicBest = { router: 0, ip: 0, subnet: 0, kabel: 0, komdat: 0 };
+          state.quizTopicBest = { intro: 0, komdat: 0, ip: 0, subnet: 0, kabel: 0, router: 0 };
         }
         if (topicCorrect > (state.quizTopicBest[tabId] || 0)) {
           state.quizTopicBest[tabId] = topicCorrect;
@@ -8412,6 +9433,7 @@
             const indices = QUIZ_QUESTIONS.map((q, i) => q.tab === mod.id ? i : -1).filter((i) => i >= 0);
             const got = indices.filter((i) => quizResults[i] === "correct").length;
             const total = indices.length;
+            if (!total) return;
             breakdownRows += `
               <div class="quiz-breakdown-row">
                 <div>
@@ -8538,7 +9560,7 @@
                 <span class="story-budi-badge">Arahan Router Buddy . Bab ${mod.num} Slide ${slideIdx + 1}</span>
                 <div class="quiz-budi-text"><strong>${correct ? (actualGained > 0 ? "Benar (+" + actualGained + " XP)." : "Benar (+0 XP, nyawa habis).") : "Kurang tepat (-1 nyawa)."}</strong> ${item.exp}</div>
                 <div class="arena-budi-actions">
-                  <button type="button" class="btn btn-sm" id="btnQuizReviewSlide">Buka Bab ${mod.num} Slide ${slideIdx + 1}</button>
+                  <button type="button" class="btn btn-sm" id="btnQuizReviewSlide">Pelajari lagi: Bab ${mod.num} Slide ${slideIdx + 1}</button>
                   <button type="button" class="btn btn-primary btn-sm" id="btnNextQuestion">${quizIdx === QUIZ_QUESTIONS.length - 1 ? "Lihat hasil akhir" : "Lanjut soal berikutnya"}</button>
                 </div>
               </div>
@@ -8571,10 +9593,10 @@
       document.getElementById("btnRestartQuiz").addEventListener("click", restartQuiz);
 
       // ================================================================
-      // PLAYABLE MINI-GAMES (Bab 01, 02, 03, 05)
+      // PLAYABLE MINI-GAMES (Bab 05, 02, 03, 05)
       // ================================================================
 
-      // Mini-Game 1: Packet Traffic Controller (01 Router)
+      // Mini-Game 5: Packet Traffic Controller (01 Router)
       function initRouterGame() {
         const startBtn = document.getElementById("btnStartRouterGame");
         const arena = document.getElementById("routerGameArena");
@@ -8702,7 +9724,7 @@
                     <span class="story-budi-badge">${won ? "Misi Arcade Berhasil" : "Perisai Habis"}</span>
                     <div class="arena-budi-text">Skor akhir: ${score} dari 6 paket terselamatkan.</div>
                     <div class="arena-budi-actions">
-                      <button type="button" class="btn btn-sm" id="btnRgToMateri">Tinjau Materi Bab 01</button>
+                      <button type="button" class="btn btn-sm" id="btnRgToMateri">Tinjau Materi Bab 05</button>
                       <button type="button" class="btn btn-primary btn-sm" id="btnRgToQuiz">Uji di Kuis UTS</button>
                     </div>
                   </div>
@@ -8723,13 +9745,14 @@
           updateRouterVisuals();
 
           waveLocked = false;
-          timeLeft = 9.0;
+          const mg1NoTimer = state.gameDifficulty === "mudah";
+          timeLeft = state.gameDifficulty === "menantang" ? 6.0 : 9.0;
           arena.innerHTML = `
             <div class="arena-sheet">
               <div class="arena-sheet-head">
                 <div class="arena-head-row">
                   <span>Gelombang ${waveIdx + 1}/6 | Skor: ${score} | Perisai: ${shields}/3</span>
-                  <span style="color:var(--warning);" id="rgTimerTxt">Waktu: 9.0 dtk</span>
+                  <span style="color:var(--warning);" id="rgTimerTxt">${mg1NoTimer ? "Mode Mudah (tanpa timer)" : ("Waktu: " + timeLeft.toFixed(1) + " dtk")}</span>
                 </div>
                 <div class="arena-bar-track"><div class="arena-bar-fill" style="transform: scaleX(${(waveIdx + 1) / WAVES.length});"></div></div>
               </div>
@@ -8740,7 +9763,7 @@
               <div class="arena-budi-dock" id="rgFeedbackDock">
                 <div class="budi-mini-wrap">${BUDI_MINI_SVG}</div>
                 <div class="arena-budi-body">
-                  <span class="story-budi-badge">Arahan Router Buddy . Bab 01 Slide ${w.slideIdx + 1}</span>
+                  <span class="story-budi-badge">Arahan Router Buddy . Bab 05 Slide ${w.slideIdx + 1}</span>
                   <div class="arena-budi-text">Pilih strategi routing atau jenis kabel yang paling sesuai sebelum waktu gelombang habis.</div>
                 </div>
               </div>
@@ -8823,15 +9846,17 @@
           });
 
           stopTimers();
-          timerId = setInterval(() => {
-            if (heartsModalOpen) return;
-            timeLeft -= 0.1;
-            const tEl = document.getElementById("rgTimerTxt");
-            if (tEl) tEl.textContent = "Waktu: " + Math.max(0, timeLeft).toFixed(1) + " dtk";
-            if (timeLeft <= 0) {
-              resolve(null, null);
-            }
-          }, 100);
+          if (!mg1NoTimer) {
+            timerId = setInterval(() => {
+              if (heartsModalOpen) return;
+              timeLeft -= 0.1;
+              const tEl = document.getElementById("rgTimerTxt");
+              if (tEl) tEl.textContent = "Waktu: " + Math.max(0, timeLeft).toFixed(1) + " dtk";
+              if (timeLeft <= 0) {
+                resolve(null, null);
+              }
+            }, 100);
+          }
         }
 
         startBtn.addEventListener("click", () => {
@@ -8863,9 +9888,9 @@
         let currentItem = null;
 
         const CLASS_POOL = [
-          { ip: "10.20.30.40", ans: "A", rule: "Oktet awal 10 berada di rentang 0-127 (Kelas A)." },
-          { ip: "45.12.8.1", ans: "A", rule: "Oktet awal 45 berada di rentang 0-127 (Kelas A)." },
-          { ip: "115.88.4.2", ans: "A", rule: "Oktet awal 115 berada di rentang 0-127 (Kelas A)." },
+          { ip: "10.20.30.40", ans: "A", rule: "Oktet awal 10 berada di rentang 1-126 (Kelas A)." },
+          { ip: "45.12.8.1", ans: "A", rule: "Oktet awal 45 berada di rentang 1-126 (Kelas A)." },
+          { ip: "115.88.4.2", ans: "A", rule: "Oktet awal 115 berada di rentang 1-126 (Kelas A)." },
           { ip: "128.45.10.2", ans: "B", rule: "Oktet awal 128 berada di rentang 128-191 (Kelas B)." },
           { ip: "172.16.5.9", ans: "B", rule: "Oktet awal 172 berada di rentang 128-191 (Kelas B)." },
           { ip: "180.12.0.1", ans: "B", rule: "Oktet awal 180 berada di rentang 128-191 (Kelas B)." },
@@ -9000,13 +10025,14 @@
           if (flashTimerId) { clearTimeout(flashTimerId); flashTimerId = null; }
           running = true;
           lockCard = false;
-          timeLeft = 30;
+          const ipNoTimer = state.gameDifficulty === "mudah";
+          timeLeft = state.gameDifficulty === "menantang" ? 20 : 30;
           score = 0;
           combo = 0;
           startBtn.textContent = "Sedang bermain";
 
           const btnsHtml = mode === "class"
-            ? `<button class="game-choice-btn" data-ipans="A">Kelas A (0-127)</button>
+            ? `<button class="game-choice-btn" data-ipans="A">Kelas A (1-126)</button>
                <button class="game-choice-btn" data-ipans="B">Kelas B (128-191)</button>
                <button class="game-choice-btn" data-ipans="C">Kelas C (192-223)</button>
                <button class="game-choice-btn" data-ipans="DE">Kelas D / E (224-255)</button>`
@@ -9021,7 +10047,7 @@
                 <div class="arena-head-row">
                   <span id="ipGameScore">Skor: 0</span>
                   <span id="ipGameCombo" style="color:var(--warning);">Kombo: x1</span>
-                  <span id="ipGameTimer" style="color:var(--accent-hover);">Sisa: 30 dtk</span>
+                  <span id="ipGameTimer" style="color:var(--accent-hover);">${ipNoTimer ? "Mode Mudah (tanpa timer)" : ("Sisa: " + timeLeft + " dtk")}</span>
                 </div>
                 <div class="arena-bar-track"><div class="arena-bar-fill" id="ipTimerBar" style="transform: scaleX(1);"></div></div>
               </div>
@@ -9046,15 +10072,18 @@
           });
           nextCard();
 
-          timerId = setInterval(() => {
-            if (heartsModalOpen || state.activeTab !== "ip" || chapterSubtabs.ip !== "play") return;
-            timeLeft--;
-            const tEl = document.getElementById("ipGameTimer");
-            const bEl = document.getElementById("ipTimerBar");
-            if (tEl) tEl.textContent = "Sisa: " + timeLeft + " dtk";
-            if (bEl) bEl.style.transform = "scaleX(" + Math.max(0, timeLeft / 30) + ")";
-            if (timeLeft <= 0) finishGame();
-          }, 1000);
+          if (!ipNoTimer) {
+            const maxT = timeLeft;
+            timerId = setInterval(() => {
+              if (heartsModalOpen || state.activeTab !== "ip" || chapterSubtabs.ip !== "play") return;
+              timeLeft--;
+              const tEl = document.getElementById("ipGameTimer");
+              const bEl = document.getElementById("ipTimerBar");
+              if (tEl) tEl.textContent = "Sisa: " + timeLeft + " dtk";
+              if (bEl) bEl.style.transform = "scaleX(" + Math.max(0, timeLeft / maxT) + ")";
+              if (timeLeft <= 0) finishGame();
+            }, 1000);
+          }
         });
       }
 
@@ -9261,7 +10290,7 @@
         });
       }
 
-      // Mini-Game 5: OSI Stack Dash (05 Komunikasi Data)
+      // Mini-Game 1: OSI Stack Dash (05 Komunikasi Data)
       function initOsiGame() {
         const startBtn = document.getElementById("btnStartOsiGame");
         const arena = document.getElementById("osiGameArena");
@@ -9299,7 +10328,7 @@
             launchConfetti();
             awardXP(30, "OSI Stack Dash selesai dalam " + (elapsedMs / 1000).toFixed(1) + " detik");
             if (questProgress.komdatFull) {
-              completeQuest("komdat", 25, "Misi Bab 05 Komunikasi Data selesai");
+              completeQuest("komdat", 25, "Misi Bab 01 Komunikasi Data selesai");
             }
             arena.innerHTML = `
               <div class="arena-sheet">
@@ -9307,7 +10336,7 @@
                   <div class="budi-mini-wrap">${BUDI_MINI_SVG}</div>
                   <div class="arena-budi-body">
                     <span class="story-budi-badge">Tumpukan OSI Lengkap</span>
-                    <div class="arena-budi-text">Waktu: ${(elapsedMs / 1000).toFixed(1)} detik (${mode === "encap" ? "Enkapsulasi 7 ke 1" : "Dekapsulasi 1 ke 7"}). Uji juga mode Full-Duplex 3D di Slide 2 untuk menuntaskan Misi Bab 05.</div>
+                    <div class="arena-budi-text">Waktu: ${(elapsedMs / 1000).toFixed(1)} detik (${mode === "encap" ? "Enkapsulasi 7 ke 1" : "Dekapsulasi 1 ke 7"}). Uji juga mode Full-Duplex 3D di Slide 2 untuk menuntaskan Misi Bab 01.</div>
                     <div class="arena-budi-actions">
                       <button type="button" class="btn btn-sm" id="btnOsiToSlide">Buka Slide 3 Layer OSI</button>
                       <button type="button" class="btn btn-primary btn-sm" id="btnOsiToQuiz">Uji di Kuis UTS</button>
@@ -9350,7 +10379,7 @@
               <div id="osiDashFeedback" class="arena-budi-dock ${msg ? "is-ok" : ""}">
                 <div class="budi-mini-wrap">${BUDI_MINI_SVG}</div>
                 <div class="arena-budi-body">
-                  <span class="story-budi-badge">Arahan Router Buddy . Bab 05 Slide 3</span>
+                  <span class="story-budi-badge">Arahan Router Buddy . Bab 01 Slide 3</span>
                   <div class="arena-budi-text">${msg || (mode === "encap" ? "Urutkan dari Application (7) turun menuju Physical (1)." : "Urutkan dari Physical (1) naik menuju Application (7).")}</div>
                 </div>
               </div>
@@ -11569,7 +12598,7 @@
           };
         }
 
-        // 1. Bab 01 Router Interactive Hero
+        // 1. Bab 05 Router Interactive Hero
         let routerBroken = false;
         const rOrb = document.getElementById("illusRouterOrb");
         const rTag = document.getElementById("illusRouterTag");
@@ -12041,7 +13070,7 @@
         }
         renderIllusCableSvg();
 
-        // 5. Bab 05 Komunikasi Data Interactive Hero
+        // 5. Bab 01 Komunikasi Data Interactive Hero
         let curKomMode = "simplex";
         const komRetLine = document.getElementById("illusKomdatRetLine");
         const komDotA = document.getElementById("illusKomdatDotA");
@@ -12142,6 +13171,742 @@
         syncKomdatLines();
       }
 
+
+      // ================================================================
+      // STAGE B: GLOSARIUM GLOBAL, TOOLTIP INLINE & 3 CONTOH SUBNETTING
+      // ================================================================
+      const GLOSSARY = [
+        { term: "Best Path", def: "Jalur pengiriman paket paling optimal yang dipilih router berdasarkan tabel routing." },
+        { term: "RIP", def: "Protokol dynamic routing yang memilih rute berdasarkan jumlah lompatan (hop) paling sedikit." },
+        { term: "OSPF", def: "Protokol dynamic routing yang menghitung rute tercepat dengan memperhitungkan kecepatan jalur." },
+        { term: "PDU", def: "Protocol Data Unit: nama bentuk data di tiap lapisan OSI (Data, Segment, Packet, Frame, Bits)." },
+        { term: "Enkapsulasi", def: "Proses membungkus data dengan header dari Layer 7 turun ke Layer 1 sebelum dikirim." },
+        { term: "Dekapsulasi", def: "Proses membuka bungkus header dari Layer 1 naik ke Layer 7 di sisi penerima." },
+        { term: "Modulasi", def: "Proses mengubah data digital menjadi sinyal listrik, gelombang radio, atau cahaya agar bisa melewati media." },
+        { term: "Crosstalk", def: "Gangguan sinyal antar pasangan kawat yang berdekatan di dalam satu kabel tembaga." },
+        { term: "EMI", def: "Electromagnetic Interference: gangguan sinyal listrik dari luar kabel, misalnya dari kabel listrik tegangan tinggi." },
+        { term: "Loopback", def: "Alamat IP 127.x.x.x (seperti 127.0.0.1) yang selalu menunjuk ke perangkat kamu sendiri untuk uji coba." },
+        { term: "CIDR", def: "Classless Inter-Domain Routing: notasi garis miring seperti /26 yang menunjukkan jumlah bit Network ID." },
+        { term: "Network ID", def: "Bagian alamat IP yang menandai nama kelompok jaringan tempat perangkat berada." },
+        { term: "Host ID", def: "Bagian alamat IP yang memberi nomor unik pada masing-masing perangkat di dalam satu jaringan." },
+        { term: "Subnet Mask", def: "Angka 32 bit yang memisahkan mana bit Network ID (nilai 1) dan mana bit Host ID (nilai 0)." },
+        { term: "Block Size", def: "Jarak atau jumlah total alamat dalam satu blok subnet, dihitung dengan 256 dikurangi oktet mask." },
+        { term: "Broadcast", def: "Pengiriman paket satu ke semua perangkat sekaligus di dalam satu jaringan atau subnet." },
+        { term: "Unicast", def: "Pengiriman paket satu ke satu perangkat tujuan tertentu." },
+        { term: "IP Address", def: "Alamat logika perangkat di Layer 3 (Network) yang bisa berubah mengikuti jaringan." },
+        { term: "MAC Address", def: "Alamat fisik permanen yang tertanam di kartu jaringan dan bekerja di Layer 2 (Data Link)." },
+        { term: "Protokol", def: "Aturan bersama yang disepakati perangkat agar bisa saling mengirim dan memahami data." },
+        { term: "Host", def: "Perangkat pengguna atau server (laptop, HP, printer) yang memiliki alamat di jaringan." },
+        { term: "Paket", def: "Potongan data pada Layer 3 yang sudah dilengkapi header alamat IP pengirim dan tujuan." },
+        { term: "Frame", def: "Bungkus data pada Layer 2 yang memakai alamat fisik MAC untuk pengiriman di jaringan lokal." },
+        { term: "Header", def: "Informasi di bagian depan paket atau frame yang berisi alamat, urutan, dan aturan pengiriman." },
+        { term: "Gateway", def: "Pintu keluar suatu jaringan lokal menuju jaringan lain atau internet, biasanya berupa router." },
+        { term: "Switch", def: "Perangkat yang menghubungkan banyak perangkat di dalam satu jaringan lokal memakai alamat MAC." },
+        { term: "Router", def: "Perangkat Layer 3 yang menghubungkan jaringan berbeda dan menentukan jalur terbaik paket." },
+        { term: "Roll-Over", def: "Kabel konfigurasi port Console router yang seluruh susunan pin 1 sampai 8 dibalik menjadi 8 sampai 1." },
+        { term: "Simplex", def: "Arah transmisi satu arah saja, pengirim tidak menerima balasan (contoh: siaran TV)." },
+        { term: "Half-Duplex", def: "Arah transmisi dua arah secara bergantian (contoh: walkie-talkie)." },
+        { term: "Full-Duplex", def: "Arah transmisi dua arah secara bersamaan tanpa bergantian (contoh: telepon)." }
+      ];
+
+      function openGlossaryModal() {
+        const modal = document.getElementById("glossaryModal");
+        if (!modal) return;
+        renderGlossaryList("");
+        modal.classList.add("is-open");
+        const inp = document.getElementById("glossarySearch");
+        if (inp) { inp.value = ""; inp.focus(); }
+      }
+
+      function closeGlossaryModal() {
+        const modal = document.getElementById("glossaryModal");
+        if (modal) modal.classList.remove("is-open");
+      }
+
+      function renderGlossaryList(query) {
+        const list = document.getElementById("glossaryList");
+        if (!list) return;
+        const q = String(query || "").trim().toLowerCase();
+        const items = GLOSSARY.filter((g) => !q || g.term.toLowerCase().includes(q) || g.def.toLowerCase().includes(q));
+        list.innerHTML = items.length
+          ? items.map((g) => `<div class="glossary-item"><strong>${g.term}:</strong> ${g.def}</div>`).join("")
+          : `<div class="glossary-item">Tidak ada istilah yang cocok dengan "${q}".</div>`;
+      }
+
+      function showTermPopover(termKey, anchorEl) {
+        const entry = GLOSSARY.find((g) => g.term.toLowerCase() === String(termKey || "").toLowerCase());
+        const pop = document.getElementById("termPopover");
+        if (!entry || !pop) return;
+        document.getElementById("termPopoverTitle").textContent = entry.term;
+        document.getElementById("termPopoverBody").textContent = entry.def;
+        pop.classList.add("is-open");
+        if (anchorEl && anchorEl.getBoundingClientRect) {
+          const r = anchorEl.getBoundingClientRect();
+          const top = Math.max(12, Math.min((window.innerHeight || 700) - 130, r.bottom + 8));
+          const left = Math.max(12, Math.min((window.innerWidth || 900) - 336, r.left));
+          pop.style.top = top + "px";
+          pop.style.left = left + "px";
+        }
+      }
+
+      function hideTermPopover() {
+        const pop = document.getElementById("termPopover");
+        if (pop) pop.classList.remove("is-open");
+      }
+
+      function enhanceGlossaryTerms() {
+        const terms = ["Best Path", "OSPF", "RIP", "PDU", "Enkapsulasi", "Dekapsulasi", "Modulasi", "Crosstalk", "EMI", "Loopback", "CIDR", "Network ID", "Host ID", "Subnet Mask", "Block Size", "Roll-Over", "Gateway"];
+        const roots = document.querySelectorAll(".view-panel .card-body, .view-panel .box-konsep, .view-panel .box-contoh, .view-panel .box-awas, .view-panel .box-tips, .view-panel .callout-teal, .view-panel .callout-note");
+        const seenGlobal = {};
+        roots.forEach((el) => {
+          if (!el || el.dataset.glossDone === "1") return;
+          el.dataset.glossDone = "1";
+          const htmlOrig = el.innerHTML;
+          if (!htmlOrig || /<(input|select|button|svg)/i.test(htmlOrig)) return;
+          let updated = htmlOrig;
+          terms.forEach((t) => {
+            const key = t.toLowerCase();
+            if ((seenGlobal[key] || 0) >= 4) return;
+            const re = new RegExp("(?![^<]*>)\\b(" + t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ")\\b", "i");
+            if (re.test(updated)) {
+              updated = updated.replace(re, `<button type="button" class="term-btn" data-term="${t}" aria-label="Definisi ${t}">$1</button>`);
+              seenGlobal[key] = (seenGlobal[key] || 0) + 1;
+            }
+          });
+          if (updated !== htmlOrig) el.innerHTML = updated;
+        });
+        document.querySelectorAll(".term-btn").forEach((btn) => {
+          if (btn.dataset.glossBound === "1") return;
+          btn.dataset.glossBound = "1";
+          btn.addEventListener("click", (e) => {
+            if (e && e.stopPropagation) e.stopPropagation();
+            SoundFX.playClick();
+            showTermPopover(btn.dataset.term, btn);
+          });
+          btn.addEventListener("mouseenter", () => showTermPopover(btn.dataset.term, btn));
+          btn.addEventListener("focus", () => showTermPopover(btn.dataset.term, btn));
+        });
+      }
+
+      function initGlossaryAndWorkedSubnet() {
+        const btnOpen = document.getElementById("btnOpenGlossary");
+        const btnClose = document.getElementById("btnCloseGlossary");
+        const searchInp = document.getElementById("glossarySearch");
+        const popClose = document.getElementById("termPopoverClose");
+        if (btnOpen) btnOpen.addEventListener("click", () => { SoundFX.playClick(); openGlossaryModal(); });
+        document.querySelectorAll("[data-open-glossary]").forEach((b) => {
+          b.addEventListener("click", () => { SoundFX.playClick(); openGlossaryModal(); });
+        });
+        if (btnClose) btnClose.addEventListener("click", () => { SoundFX.playClick(); closeGlossaryModal(); });
+        if (popClose) popClose.addEventListener("click", hideTermPopover);
+        if (searchInp) searchInp.addEventListener("input", (e) => renderGlossaryList(e.target.value));
+        const modal = document.getElementById("glossaryModal");
+        if (modal) {
+          modal.addEventListener("click", (e) => { if (e && e.target === modal) closeGlossaryModal(); });
+        }
+        document.addEventListener("keydown", (e) => {
+          const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : "";
+          if (e.key === "Escape") { closeGlossaryModal(); hideTermPopover(); return; }
+          if (tag === "input" || tag === "textarea") return;
+          if (e.key === "g" || e.key === "G") openGlossaryModal();
+        });
+        enhanceGlossaryTerms();
+
+        // 3 Worked Step-by-Step Subnetting Examples
+        const WORKED_EXAMPLES = [
+          {
+            prompt: "Contoh 1 (Mudah): Diketahui jaringan 192.168.10.0/25. Cari Subnet Mask, jumlah host valid, Network Address, Broadcast Address, dan rentang host Subnet 0.",
+            steps: [
+              "Langkah 1 (Cari bit pinjaman x dan sisa bit host y): /25 berarti 25 bit bernilai 1. Karena kelas C dasarnya 24 bit, bit pinjaman x = 25 − 24 = 1 bit, dan sisa bit host y = 32 − 25 = 7 bit.",
+              "Langkah 2 (Subnet Mask): 1 bit pertama di oktet keempat bernilai 128, maka Subnet Mask = 255.255.255.128.",
+              "Langkah 3 (Jumlah subnet dan host valid): Jumlah subnet = 2¹ = 2 blok. Jumlah host valid = 2⁷ − 2 = 128 − 2 = 126 host per blok.",
+              "Langkah 4 (Block Size): 256 − 128 = 128. Maka blok pertama mulai di .0 dan blok kedua mulai di .128.",
+              "Langkah 5 (Jawaban Subnet 0): Network = 192.168.10.0, Broadcast = 192.168.10.127 (sebelum .128), Rentang Host Valid = 192.168.10.1 sampai 192.168.10.126."
+            ]
+          },
+          {
+            prompt: "Contoh 2 (Sedang): Diketahui alamat host 192.168.1.70/26. Cari Network Address, Broadcast Address, dan rentang host valid tempat IP .70 berada.",
+            steps: [
+              "Langkah 1 (Cari bit pinjaman x dan sisa bit host y): /26 berarti x = 26 − 24 = 2 bit di oktet terakhir, dan sisa bit host y = 32 − 26 = 6 bit.",
+              "Langkah 2 (Subnet Mask): Jumlahkan 2 bobot bit pertama (128 + 64 = 192), maka Subnet Mask = 255.255.255.192.",
+              "Langkah 3 (Block Size): 256 − 192 = 64. Kelipatan blok subnetnya adalah 0, 64, 128, 192.",
+              "Langkah 4 (Tentukan posisi .70): Angka 70 berada di antara 64 dan 127 (karena blok berikutnya mulai 128). Jadi Network Address = 192.168.1.64 dan Broadcast Address = 192.168.1.127.",
+              "Langkah 5 (Jawaban Rentang Host): Host valid adalah angka di antara Network dan Broadcast, yaitu 192.168.1.65 sampai 192.168.1.126 (total 2⁶ − 2 = 62 host)."
+            ]
+          },
+          {
+            prompt: "Contoh 3 (Sedang-Lanjut): Diketahui alamat host 192.168.50.100/27. Cari Network Address, Broadcast Address, dan rentang host validnya.",
+            steps: [
+              "Langkah 1 (Cari x dan y): /27 berarti x = 27 − 24 = 3 bit pinjaman dan y = 32 − 27 = 5 bit host.",
+              "Langkah 2 (Subnet Mask): Jumlahkan 3 bobot pertama (128 + 64 + 32 = 224), maka Subnet Mask = 255.255.255.224.",
+              "Langkah 3 (Block Size): 256 − 224 = 32. Kelipatan bloknya: 0, 32, 64, 96, 128, 160, 192, 224.",
+              "Langkah 4 (Tentukan posisi .100): Angka 100 berada pada blok 96 sampai 127 (karena blok berikutnya mulai 128). Jadi Network = 192.168.50.96 dan Broadcast = 192.168.50.127.",
+              "Langkah 5 (Jawaban Rentang Host): Rentang host valid adalah 192.168.50.97 sampai 192.168.50.126 (total 2⁵ − 2 = 30 host)."
+            ]
+          }
+        ];
+
+        let curEx = 0;
+        let shownSteps = 1;
+        function renderWorkedSubnet() {
+          const ex = WORKED_EXAMPLES[curEx];
+          const pEl = document.getElementById("subnetExPrompt");
+          const sEl = document.getElementById("subnetExSteps");
+          const cEl = document.getElementById("subnetExCounter");
+          const nBtn = document.getElementById("btnSubnetExNext");
+          if (!pEl || !sEl) return;
+          pEl.innerHTML = `<span class="box-tag">Soal</span><span>${ex.prompt}</span>`;
+          sEl.innerHTML = ex.steps.slice(0, shownSteps).map((st) => `<div class="worked-step-item">${st}</div>`).join("");
+          if (cEl) cEl.textContent = "Langkah " + shownSteps + " / " + ex.steps.length;
+          if (nBtn) {
+            nBtn.disabled = shownSteps >= ex.steps.length;
+            nBtn.textContent = shownSteps >= ex.steps.length ? "Semua langkah terbuka" : "Tampilkan langkah berikutnya";
+          }
+        }
+        document.querySelectorAll("#subnetExPicker [data-subex]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            SoundFX.playClick();
+            curEx = Number(btn.dataset.subex) || 0;
+            shownSteps = 1;
+            document.querySelectorAll("#subnetExPicker [data-subex]").forEach((b) => b.classList.toggle("is-active", b === btn));
+            renderWorkedSubnet();
+          });
+        });
+        const nextExBtn = document.getElementById("btnSubnetExNext");
+        const resetExBtn = document.getElementById("btnSubnetExReset");
+        if (nextExBtn) {
+          nextExBtn.addEventListener("click", () => {
+            SoundFX.playClick();
+            const maxS = WORKED_EXAMPLES[curEx].steps.length;
+            if (shownSteps < maxS) { shownSteps++; renderWorkedSubnet(); }
+          });
+        }
+        if (resetExBtn) {
+          resetExBtn.addEventListener("click", () => {
+            SoundFX.playClick();
+            shownSteps = 1;
+            renderWorkedSubnet();
+          });
+        }
+        renderWorkedSubnet();
+      }
+
+
+      // ================================================================
+      // STAGE D: CARA PAKAI, MODE DIPANDU/BEBAS, CEK PEMAHAMAN, HINT & A11Y
+      // ================================================================
+      function applyReducedMotion() {
+        const on = Boolean(state.reducedMotion);
+        if (document.body) document.body.classList.toggle("is-reduced-motion", on);
+        const btn = document.getElementById("btnReduceMotion");
+        if (btn) {
+          btn.setAttribute("aria-pressed", String(on));
+          btn.textContent = on ? "Animasi: Minimal" : "Animasi: Aktif";
+        }
+      }
+
+      const CHAPTER_CHECKS = {
+        komdat: [
+          {
+            q: "Jika dua orang berbicara lewat walkie-talkie secara bergantian, arah transmisinya disebut apa?",
+            opts: ["Simplex", "Half-Duplex", "Full-Duplex"],
+            ans: 1,
+            okExp: "Benar. Half-Duplex memungkinkan dua arah tetapi bergantian satu per satu.",
+            badExp: "Belum tepat. Walkie-talkie memakai Half-Duplex (dua arah bergantian). Lihat Bab 01 Slide 2.",
+            slide: 1
+          },
+          {
+            q: "Proses membungkus data dengan header dari Layer 7 turun ke Layer 1 di pengirim disebut apa?",
+            opts: ["Dekapsulasi", "Enkapsulasi", "Modulasi"],
+            ans: 1,
+            okExp: "Benar. Enkapsulasi membungkus data dari atas (7) ke bawah (1) sebelum dikirim.",
+            badExp: "Belum tepat. Membungkus data dari Layer 7 ke 1 disebut Enkapsulasi. Lihat Bab 01 Slide 3.",
+            slide: 2
+          }
+        ],
+        ip: [
+          {
+            q: "Berapa rentang oktet pertama untuk alamat IPv4 Kelas A yang dipakai host biasa?",
+            opts: ["1 sampai 126 (127 untuk loopback)", "0 sampai 127 termasuk loopback", "192 sampai 223"],
+            ans: 0,
+            okExp: "Benar. Kelas A memakai 1 sampai 126, sedangkan 127.x dicadangkan untuk loopback.",
+            badExp: "Belum tepat. Kelas A untuk host adalah 1 sampai 126 karena 127 adalah loopback. Lihat Bab 02 Slide 2.",
+            slide: 1
+          },
+          {
+            q: "Manakah yang merupakan alamat IP Private Kelas B yang benar?",
+            opts: ["172.32.0.1", "172.16.10.5", "192.169.1.1"],
+            ans: 1,
+            okExp: "Benar. Private Kelas B berada di 172.16.0.0 sampai 172.31.255.255.",
+            badExp: "Belum tepat. Private Kelas B hanya 172.16.x sampai 172.31.x, sehingga 172.32.0.1 adalah Public. Lihat Bab 02 Slide 2.",
+            slide: 1
+          }
+        ],
+        subnet: [
+          {
+            q: "Mengapa jumlah host valid pada rumus subnetting selalu dikurangi 2?",
+            opts: ["Karena 2 alamat dipakai untuk Network Address dan Broadcast Address", "Karena 2 alamat rusak", "Karena kabel hanya punya 2 ujung"],
+            ans: 0,
+            okExp: "Benar. Alamat pertama untuk identitas Network dan alamat terakhir untuk Broadcast.",
+            badExp: "Belum tepat. Dua alamat dicadangkan untuk Network Address dan Broadcast Address. Lihat Bab 03 Slide 2.",
+            slide: 1
+          },
+          {
+            q: "Pada notasi /26 (mask 255.255.255.192), berapakah Block Size (jarak antar subnet)?",
+            opts: ["128", "64", "32"],
+            ans: 1,
+            okExp: "Benar. Block Size = 256 − 192 = 64.",
+            badExp: "Belum tepat. Hitung 256 − 192 = 64. Lihat Bab 03 Slide 2.",
+            slide: 1
+          }
+        ],
+        kabel: [
+          {
+            q: "Kabel apa yang paling kebal terhadap gangguan elektromagnetik (EMI) karena memakai sinyal cahaya?",
+            opts: ["Coaxial", "UTP", "Fiber Optic"],
+            ans: 2,
+            okExp: "Benar. Fiber Optic menyalurkan pulsa cahaya sehingga kebal terhadap gangguan listrik EMI.",
+            badExp: "Belum tepat. Fiber Optic memakai cahaya sehingga bebas EMI. Lihat Bab 04 Slide 1.",
+            slide: 0
+          },
+          {
+            q: "Untuk menghubungkan dua perangkat berbeda jenis (PC ke Switch), susunan kabel apa yang dipakai?",
+            opts: ["Straight-Through (kedua ujung sama)", "Cross-Over (pin 1-3 dan 2-6 ditukar)", "Roll-Over (pin 1-8 dibalik)"],
+            ans: 0,
+            okExp: "Benar. Perangkat berbeda jenis memakai Straight-Through (T568B di kedua ujung).",
+            badExp: "Belum tepat. PC ke Switch (berbeda jenis) memakai Straight-Through. Lihat Bab 04 Slide 2.",
+            slide: 1
+          }
+        ],
+        router: [
+          {
+            q: "Pada lapisan OSI manakah Router bekerja membaca alamat IP tujuan?",
+            opts: ["Layer 1 (Physical)", "Layer 2 (Data Link)", "Layer 3 (Network)"],
+            ans: 2,
+            okExp: "Benar. Router bekerja pada Network Layer (Layer 3 OSI).",
+            badExp: "Belum tepat. Router bekerja di Layer 3 (Network Layer). Lihat Bab 05 Slide 1.",
+            slide: 0
+          },
+          {
+            q: "Jika kabel utama putus, metode routing mana yang otomatis mencari jalur cadangan?",
+            opts: ["Static Routing", "Dynamic Routing (RIP/OSPF)", "Kabel Roll-Over"],
+            ans: 1,
+            okExp: "Benar. Dynamic Routing seperti RIP dan OSPF otomatis memperbarui rute saat jalur putus.",
+            badExp: "Belum tepat. Dynamic Routing yang otomatis mencari jalur pengganti. Lihat Bab 05 Slide 2.",
+            slide: 1
+          }
+        ]
+      };
+
+      const GAME_START_BTNS = {
+        komdat: "btnStartOsiGame",
+        ip: "btnStartIpGame",
+        subnet: "btnStartSubGame",
+        kabel: "btnRunLanTester",
+        router: "btnStartRouterGame"
+      };
+
+      const GAME_HINTS = {
+        komdat: [
+          "Petunjuk 1 (Samar): Ingat arah aliran, Enkapsulasi turun dari atas ke fisik, Dekapsulasi sebaliknya.",
+          "Petunjuk 2 (Jelas): Urutan 7 sampai 1: Application, Presentation, Session, Transport, Network, Data Link, Physical.",
+          "Jawaban & Penjelasan: Enkapsulasi = 7-6-5-4-3-2-1 (Data -> Segment -> Packet -> Frame -> Bits). Dekapsulasi = 1-2-3-4-5-6-7."
+        ],
+        ip: [
+          "Petunjuk 1 (Samar): Perhatikan angka pertama (oktet 1) saja untuk menentukan Kelas A, B, atau C.",
+          "Petunjuk 2 (Jelas): Kelas A = 1-126, Kelas B = 128-191, Kelas C = 192-223. Private = 10.x, 172.16-31.x, 192.168.x.",
+          "Jawaban & Penjelasan: Cek oktet pertama dulu untuk kelas; jika mode Private/Public, cocokkan dengan tiga blok RFC 1918 (10.x, 172.16-31.x, 192.168.x)."
+        ],
+        subnet: [
+          "Petunjuk 1 (Samar): Hitung berapa bit 1 yang dipinjam setelah /24, lalu jumlahkan bobot dari kiri (128, 64, 32...).",
+          "Petunjuk 2 (Jelas): /25 = 128 (block 128), /26 = 192 (block 64), /27 = 224 (block 32). Broadcast selalu 1 angka sebelum subnet berikutnya.",
+          "Jawaban & Penjelasan: Nyalakan sakelar dari kiri sebanyak (CIDR − 24) bit. Contoh /26 = 2 bit kiri (128 + 64 = 192), Block Size = 256 − 192 = 64."
+        ],
+        kabel: [
+          "Petunjuk 1 (Samar): Pada T568B, warna oranye ada di paling kiri (Pin 1 dan 2), lalu hijau mengapit biru di tengah.",
+          "Petunjuk 2 (Jelas): Pin 1-4 T568B = Putih-Oranye, Oranye, Putih-Hijau, Biru. Pin 5-8 = Putih-Biru, Hijau, Putih-Cokelat, Cokelat.",
+          "Jawaban & Penjelasan: T568B lengkap: P-Oranye, Oranye, P-Hijau, Biru, P-Biru, Hijau, P-Cokelat, Cokelat. T568A menukar pasangan oranye dengan hijau."
+        ],
+        router: [
+          "Petunjuk 1 (Samar): Bedakan situasi kabel putus (butuh adaptasi otomatis) dengan jaringan kecil stabil (manual).",
+          "Petunjuk 2 (Jelas): Kabel putus -> Dynamic Routing (RIP/OSPF). Kendali manual -> Static Routing. Port Console -> Kabel Roll-Over. Baca IP -> Layer 3.",
+          "Jawaban & Penjelasan: Dynamic Routing otomatis memindahkan paket ke Router C saat kabel atas putus; Static Routing tetap di rute manual; Console memakai Roll-Over."
+        ]
+      };
+
+      function syncGameGateLock(ch) {
+        const unlocked = Boolean(state.chapterChecksPassed && state.chapterChecksPassed[ch]);
+        const btnId = GAME_START_BTNS[ch];
+        const startBtn = btnId ? document.getElementById(btnId) : null;
+        if (startBtn) {
+          startBtn.disabled = !unlocked;
+          startBtn.setAttribute("aria-disabled", String(!unlocked));
+          if (!unlocked) {
+            startBtn.title = "Selesaikan 2 soal Cek Pemahaman di atas untuk membuka Mini-Game";
+          } else {
+            startBtn.title = "Mini-Game siap dimainkan";
+          }
+        }
+      }
+
+      function renderChapterCheckGate(ch) {
+        const host = document.getElementById("checkGate-" + ch);
+        if (!host) return;
+        const qs = CHAPTER_CHECKS[ch] || [];
+        const passed = Boolean(state.chapterChecksPassed && state.chapterChecksPassed[ch]);
+        host.className = "check-gate-card" + (passed ? " is-passed" : "");
+        if (passed) {
+          host.innerHTML = `
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
+              <div>
+                <span class="box-tag" style="color:var(--accent-hover);">Cek Pemahaman Lulus</span>
+                <div style="font-size:15px; color:var(--text-secondary);">Mini-Game bab ini sudah terbuka. Kamu bisa memilih level Mudah (tanpa timer), Normal, atau Menantang di bawah.</div>
+              </div>
+              <button type="button" class="btn btn-sm" id="btnRedoCheck-${ch}">Ulangi cek pemahaman</button>
+            </div>
+          `;
+          const redo = host.querySelector("#btnRedoCheck-" + ch);
+          if (redo) {
+            redo.addEventListener("click", () => {
+              state.chapterChecksPassed[ch] = false;
+              saveState();
+              renderChapterCheckGate(ch);
+              syncGameGateLock(ch);
+            });
+          }
+          syncGameGateLock(ch);
+          return;
+        }
+
+        const answeredOk = Array(qs.length).fill(false);
+        host.innerHTML = `
+          <div>
+            <span class="box-tag" style="color:var(--accent-hover);">Langkah Wajib Sebelum Mini-Game</span>
+            <h3 style="font-size:18px; font-weight:600; margin-top:2px;">Cek Pemahaman Cepat (2 Pertanyaan)</h3>
+            <p style="font-size:14.5px; color:var(--text-secondary); margin-top:4px; max-width:70ch;">Jawab benar 2 pertanyaan singkat ini untuk membuka Mini-Game. Jika salah, kamu akan mendapat penjelasan dan tautan ke slide terkait.</p>
+          </div>
+          <div id="checkQWrap-${ch}" style="display:flex; flex-direction:column; gap:12px;"></div>
+        `;
+        const wrap = host.querySelector("#checkQWrap-" + ch);
+        qs.forEach((item, qIdx) => {
+          const card = document.createElement("div");
+          card.className = "check-q-item";
+          card.innerHTML = `
+            <div style="font-size:16px; font-weight:600; max-width:70ch;">${qIdx + 1}. ${item.q}</div>
+            <div class="check-q-opts" data-check-opts="${ch}-${qIdx}"></div>
+            <div id="checkFb-${ch}-${qIdx}"></div>
+          `;
+          const optsBox = card.querySelector(`[data-check-opts="${ch}-${qIdx}"]`);
+          item.opts.forEach((optText, oIdx) => {
+            const b = document.createElement("button");
+            b.type = "button";
+            b.className = "game-choice-btn";
+            b.dataset.checkAns = oIdx === item.ans ? "1" : "0";
+            b.textContent = optText;
+            b.addEventListener("click", () => {
+              const ok = oIdx === item.ans;
+              const fb = card.querySelector(`#checkFb-${ch}-${qIdx}`);
+              optsBox.querySelectorAll("button").forEach((x) => x.classList.remove("is-correct", "is-wrong"));
+              if (ok) {
+                b.classList.add("is-correct");
+                answeredOk[qIdx] = true;
+                SoundFX.playCorrect(1);
+                if (fb) fb.innerHTML = `<div class="box-contoh"><span class="box-tag">Benar</span><span>${item.okExp}</span></div>`;
+                if (answeredOk.every(Boolean)) {
+                  state.chapterChecksPassed[ch] = true;
+                  saveState();
+                  renderChapterCheckGate(ch);
+                  syncGameGateLock(ch);
+                  setMascotSpeech("Cek pemahaman selesai. Mini-Game bab ini sekarang terbuka.", "happy");
+                }
+              } else {
+                b.classList.add("is-wrong");
+                SoundFX.playWrong();
+                if (fb) {
+                  fb.innerHTML = `<div class="box-awas"><span class="box-tag">Belum tepat</span><span>${item.badExp}</span><div><button type="button" class="btn btn-sm" data-check-jump="${ch}-${item.slide}">Pelajari lagi di Slide ${item.slide + 1}</button></div></div>`;
+                  const jb = fb.querySelector("[data-check-jump]");
+                  if (jb) {
+                    jb.addEventListener("click", () => {
+                      SoundFX.playClick();
+                      setChapterSubtab(ch, "materi");
+                      setChapterSlide(ch, item.slide);
+                    });
+                  }
+                }
+              }
+            });
+            optsBox.appendChild(b);
+          });
+          wrap.appendChild(card);
+        });
+        syncGameGateLock(ch);
+      }
+
+      function initStageDInteractiveGuides() {
+        applyReducedMotion();
+        const btnRM = document.getElementById("btnReduceMotion");
+        if (btnRM) {
+          btnRM.addEventListener("click", () => {
+            state.reducedMotion = !state.reducedMotion;
+            saveState();
+            applyReducedMotion();
+            SoundFX.playClick();
+          });
+        }
+
+        // 1. Add "Cara pakai" + "Yang akan kamu pelajari" + Mode Dipandu/Bebas on every simulator/peraga
+        const PERAGA_GUIDES = [
+          {
+            id: "illusKomdat",
+            goal: "Memahami bagaimana pesan berubah bentuk melalui 5 komponen dan 3 arah transmisi.",
+            steps: ["Pilih arah transmisi (Simplex, Half-Duplex, atau Full-Duplex).", "Klik Kirim pesan atau Langkah untuk mengikuti perpindahan data.", "Baca log kejadian di bawah agar tahu apa yang terjadi di tiap tahap."],
+            guided: [
+              { sel: '[data-ikom-mode="simplex"]', why: "Mulai dari Simplex: data hanya bergerak satu arah seperti siaran TV tanpa balasan." },
+              { sel: "#illusKomdatFire", why: "Tekan Kirim pesan untuk melihat paket melewati Source, Transmitter, Media, Receiver, dan Destination." },
+              { sel: "#illusKomdatLog", why: "Log mencatat urutan kejadian langkah demi langkah agar kamu mudah mengaitkannya dengan teori." }
+            ]
+          },
+          {
+            id: "illusIp",
+            goal: "Memahami 4 oktet IPv4, bedanya IP vs MAC, dan bedanya Unicast vs Broadcast.",
+            steps: ["Pilih Kelas A, B, atau C di kanan atas.", "Klik salah satu kotak oktet untuk melihat bentuk binernya.", "Klik Host 1-3 untuk uji Unicast, lalu klik Broadcast untuk uji kirim ke semua host."],
+            guided: [
+              { sel: "#illusIpOctets", why: "Keempat kotak ini adalah 4 oktet IPv4. Warna hijau menandai Network ID, warna kuning menandai Host ID." },
+              { sel: "#illusIpCalcLog", why: "Klik satu oktet untuk melihat pecahan biner 8 bit yang langsung tersinkron ke peraga oktet di bawah." },
+              { sel: "#illusIpBroadcast", why: "Broadcast mengirim paket ke semua host sekaligus, berbeda dengan Unicast yang hanya ke satu host." }
+            ]
+          },
+          {
+            id: "octetTrainerBox",
+            goal: "Mengubah angka desimal 0 sampai 255 menjadi biner 8 bit secara mandiri.",
+            steps: ["Klik salah satu preset cepat (misalnya 192 atau 168).", "Klik sakelar bit 128 sampai 1 untuk menyalakan (1) atau mematikan (0).", "Perhatikan rumus penjumlahan bobot di bagian bawah."],
+            guided: [
+              { sel: "#octetTrainerBits", why: "Tiap tombol mewakili 1 bit. Jika menyala (1), bobot angkanya ikut dijumlahkan." },
+              { sel: "#octetFormulaOut", why: "Hasil penjumlahan semua bit bernilai 1 sama persis dengan nilai desimal oktet IPv4." }
+            ]
+          },
+          {
+            id: "illusSubnet",
+            goal: "Melihat secara visual bagaimana ruang 256 alamat dipecah oleh /24, /25, /26, dan /27.",
+            steps: ["Pilih notasi CIDR (/24 sampai /27) di kanan atas.", "Klik salah satu potongan blok warna untuk melihat Network, Host, dan Broadcast.", "Tekan Mulai panduan hitung atau Langkah untuk mengikuti rumusnya pelan-pelan."],
+            guided: [
+              { sel: "#illusSubBlocks", why: "Bar ini mewakili 256 alamat (.0 sampai .255). Makin besar angka CIDR, makin banyak potongan bloknya." },
+              { sel: "#illusSubDetail", why: "Tiap blok selalu punya 1 alamat Network di awal, rentang Host di tengah, dan 1 Broadcast di akhir." },
+              { sel: "#illusSubLog", why: "Ikuti 4 langkah hitung dengan simbol matematika biasa (kali, bagi, tambah, kurang) di kotak log ini." }
+            ]
+          },
+          {
+            id: "subnetFormulaDemo",
+            goal: "Menghafal 4 langkah baku menghitung Subnetting untuk soal UTS.",
+            steps: ["Pilih CIDR (/25 sampai /28).", "Klik Langkah 1 sampai Langkah 4 secara berurutan.", "Ulangi pada contoh soal bertahap di bawahnya."],
+            guided: [
+              { sel: "#subnetFormulaDemo .step-chip-row", why: "Empat langkah ini selalu berurutan: Mask -> Jumlah Subnet -> Jumlah Host (-2) -> Block Size." },
+              { sel: "#subnetFormulaOut", why: "Baca hasil hitungan tiap langkah sebelum pindah ke langkah berikutnya." }
+            ]
+          },
+          {
+            id: "illusKabel",
+            goal: "Membedakan sifat fisik Coaxial, Twisted Pair (UTP/STP), dan Fiber Optic terhadap gangguan EMI.",
+            steps: ["Klik salah satu dari 3 jenis kabel.", "Nyalakan gangguan EMI lalu kirim pulsa sinyal.", "Bandingkan ketahanan sinyal listrik tembaga vs cahaya Fiber Optic."],
+            guided: [
+              { sel: '[data-ikab-type="fiber"]', why: "Fiber Optic membawa cahaya, bukan listrik, sehingga tetap stabil saat ada gangguan EMI." },
+              { sel: "#illusKabelEmi", why: "Aktifkan EMI untuk melihat bagaimana kabel tanpa pelindung terganggu dibanding STP dan Fiber." },
+              { sel: "#illusKabelLog", why: "Log menjelaskan alasan fisika di balik perbedaan ketiga jenis kabel tersebut." }
+            ]
+          },
+          {
+            id: "cableAnatomyDemo",
+            goal: "Mengenali fungsi tiap lapisan pelindung kabel Coaxial, UTP/STP, dan Fiber Optic.",
+            steps: ["Pilih jenis kabel di kanan atas.", "Klik komponen 1 sampai 4 untuk membaca fungsinya."],
+            guided: [
+              { sel: "#cableAnatomyDemo", why: "Pelajari fungsi inti penghantar dan lapisan pelindung untuk memahami perbedaan harga dan ketahanan kabel." }
+            ]
+          },
+          {
+            id: "illusRouter",
+            goal: "Memahami cara Router di Layer 3 memilih jalur terbaik dan berpindah jalur saat kabel putus.",
+            steps: ["Klik Kirim paket untuk melihat jalur normal lewat Router atas.", "Klik Putus jalur atas lalu Kirim paket lagi.", "Gunakan tombol Jeda dan Langkah untuk membaca keputusan router per tahap."],
+            guided: [
+              { sel: "#illusRouterSend", why: "Paket dari PC (192.168.1.10) dikirim ke Router karena tujuan 10.0.0.5 berada di jaringan berbeda." },
+              { sel: "#illusRouterBreak", why: "Putuskan jalur atas untuk mensimulasikan gangguan kabel di dunia nyata." },
+              { sel: "#illusRouterLog", why: "Router memeriksa Tabel Routing dan memindahkan paket ke jalur cadangan lewat Dynamic Routing." }
+            ]
+          },
+          {
+            id: "routerStepDemo",
+            goal: "Mengurutkan 4 langkah kerja Router dari menerima frame sampai meneruskan paket.",
+            steps: ["Klik tombol Langkah 1 sampai 4 secara berurutan.", "Perhatikan perpindahan dari Layer 2 (Frame) ke Layer 3 (IP)."],
+            guided: [
+              { sel: "#routerStepChips", why: "Router selalu membuka header Layer 2 dulu, membaca IP tujuan di Layer 3, lalu mencocokkan Tabel Routing." }
+            ]
+          },
+          {
+            id: "rolloverMiniDemo",
+            goal: "Memahami pembalikan penuh pin 1-8 menjadi 8-1 pada kabel Console Roll-Over.",
+            steps: ["Klik Pin 1 sampai Pin 8 satu per satu.", "Cocokkan pasangan ujung A (PC) dengan ujung B (port Console Router)."],
+            guided: [
+              { sel: "#rolloverPinChips", why: "Pada Roll-Over, Pin 1 terhubung ke Pin 8, Pin 2 ke Pin 7, dan seterusnya terbalik penuh." }
+            ]
+          }
+        ];
+
+        PERAGA_GUIDES.forEach((cfg) => {
+          const box = document.getElementById(cfg.id);
+          if (!box || box.querySelector(".howto-box")) return;
+          const guideWrap = document.createElement("div");
+          guideWrap.className = "howto-box";
+          guideWrap.innerHTML = `
+            <div class="howto-head">
+              <span class="box-tag" style="color:var(--accent-hover);">Cara pakai & Tujuan</span>
+              <div class="seg-group" role="group" aria-label="Pilih mode peraga ${cfg.id}">
+                <button type="button" class="seg-btn is-active" data-pmode="bebas">Mode Bebas</button>
+                <button type="button" class="seg-btn" data-pmode="dipandu">Mode Dipandu</button>
+              </div>
+            </div>
+            <div class="howto-goal"><strong>Yang akan kamu pelajari:</strong> ${cfg.goal}</div>
+            <ol class="howto-steps">${cfg.steps.map((st) => `<li>${st}</li>`).join("")}</ol>
+            <div class="guided-panel" data-guided-panel="${cfg.id}">
+              <div class="mono" style="font-size:12px; color:var(--accent-hover);" data-guided-step="${cfg.id}">Langkah Dipandu 1 / ${cfg.guided.length}</div>
+              <div style="font-size:15px; line-height:1.55; max-width:70ch;" data-guided-text="${cfg.id}">${cfg.guided[0].why}</div>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button type="button" class="btn btn-primary btn-sm" data-guided-next="${cfg.id}">Langkah berikutnya</button>
+                <button type="button" class="btn btn-sm" data-guided-exit="${cfg.id}">Kembali ke Mode Bebas</button>
+              </div>
+            </div>
+          `;
+          box.insertBefore(guideWrap, box.firstChild);
+
+          let gIdx = 0;
+          let lastHl = null;
+          const panel = guideWrap.querySelector(`[data-guided-panel="${cfg.id}"]`);
+          const stepLbl = guideWrap.querySelector(`[data-guided-step="${cfg.id}"]`);
+          const txtEl = guideWrap.querySelector(`[data-guided-text="${cfg.id}"]`);
+          const nextBtn = guideWrap.querySelector(`[data-guided-next="${cfg.id}"]`);
+          const exitBtn = guideWrap.querySelector(`[data-guided-exit="${cfg.id}"]`);
+          const modeBtns = guideWrap.querySelectorAll("[data-pmode]");
+
+          function clearHl() {
+            if (lastHl) { lastHl.classList.remove("is-guided-highlight"); lastHl = null; }
+          }
+          function showGuidedStep(i) {
+            clearHl();
+            gIdx = i % cfg.guided.length;
+            const cur = cfg.guided[gIdx];
+            if (stepLbl) stepLbl.textContent = "Langkah Dipandu " + (gIdx + 1) + " / " + cfg.guided.length;
+            if (txtEl) txtEl.textContent = cur.why;
+            const target = document.querySelector(cur.sel);
+            if (target) { target.classList.add("is-guided-highlight"); lastHl = target; }
+          }
+          modeBtns.forEach((b) => {
+            b.addEventListener("click", () => {
+              SoundFX.playClick();
+              const isGuided = b.dataset.pmode === "dipandu";
+              modeBtns.forEach((x) => x.classList.toggle("is-active", x === b));
+              if (panel) panel.classList.toggle("is-open", isGuided);
+              if (isGuided) showGuidedStep(0); else clearHl();
+            });
+          });
+          if (nextBtn) {
+            nextBtn.addEventListener("click", () => {
+              SoundFX.playClick();
+              showGuidedStep(gIdx + 1);
+            });
+          }
+          if (exitBtn) {
+            exitBtn.addEventListener("click", () => {
+              SoundFX.playClick();
+              clearHl();
+              if (panel) panel.classList.remove("is-open");
+              modeBtns.forEach((x) => x.classList.toggle("is-active", x.dataset.pmode === "bebas"));
+            });
+          }
+        });
+
+        // 2. Inject Comprehension Check Gate + Difficulty Selector + 3-Stage Hint Bar into every Mini-Game play pane
+        ["komdat", "ip", "subnet", "kabel", "router"].forEach((ch) => {
+          const playPane = document.querySelector(`[data-chapter="${ch}"][data-subpane="play"]`);
+          const gameBox = document.getElementById("game-" + ch + "-box");
+          if (!playPane || !gameBox) return;
+
+          if (!document.getElementById("checkGate-" + ch)) {
+            const gate = document.createElement("div");
+            gate.id = "checkGate-" + ch;
+            playPane.insertBefore(gate, gameBox);
+            renderChapterCheckGate(ch);
+          }
+
+          if (!document.getElementById("diffBar-" + ch)) {
+            const diffBar = document.createElement("div");
+            diffBar.className = "game-diff-bar";
+            diffBar.id = "diffBar-" + ch;
+            diffBar.innerHTML = `
+              <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                <span class="mono" style="font-size:12px;">Level kesulitan:</span>
+                <div class="seg-group" role="group" aria-label="Pilih level kesulitan mini-game ${ch}">
+                  <button type="button" class="seg-btn${state.gameDifficulty === "mudah" ? " is-active" : ""}" data-gdiff="mudah">Mudah (tanpa timer)</button>
+                  <button type="button" class="seg-btn${state.gameDifficulty === "normal" ? " is-active" : ""}" data-gdiff="normal">Normal</button>
+                  <button type="button" class="seg-btn${state.gameDifficulty === "menantang" ? " is-active" : ""}" data-gdiff="menantang">Menantang</button>
+                </div>
+              </div>
+              <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                <button type="button" class="btn btn-sm" id="btnGameHint-${ch}" aria-label="Minta petunjuk bertahap mini-game ${ch}">Petunjuk (0/3)</button>
+              </div>
+            `;
+            const hintOut = document.createElement("div");
+            hintOut.id = "gameHintOut-" + ch;
+            hintOut.style.display = "none";
+
+            const ctxStrip = document.getElementById("gameContext-" + ch);
+            if (ctxStrip && ctxStrip.parentNode === gameBox) {
+              ctxStrip.insertAdjacentElement("afterend", diffBar);
+              diffBar.insertAdjacentElement("afterend", hintOut);
+            } else {
+              gameBox.appendChild(diffBar);
+              gameBox.appendChild(hintOut);
+            }
+
+            diffBar.querySelectorAll("[data-gdiff]").forEach((btn) => {
+              btn.addEventListener("click", () => {
+                SoundFX.playClick();
+                state.gameDifficulty = btn.dataset.gdiff;
+                saveState();
+                document.querySelectorAll("[data-gdiff]").forEach((x) => {
+                  x.classList.toggle("is-active", x.dataset.gdiff === state.gameDifficulty);
+                });
+              });
+            });
+
+            let hintLevel = 0;
+            const hints = GAME_HINTS[ch] || [];
+            const hBtn = diffBar.querySelector("#btnGameHint-" + ch);
+            if (hBtn) {
+              hBtn.addEventListener("click", () => {
+                SoundFX.playClick();
+                if (hintLevel < hints.length) hintLevel++;
+                else hintLevel = 1;
+                hBtn.textContent = "Petunjuk (" + hintLevel + "/" + hints.length + ")";
+                hintOut.style.display = "block";
+                hintOut.className = "hint-box";
+                hintOut.textContent = hints[hintLevel - 1];
+              });
+            }
+          }
+        });
+
+        // 3. Ensure interactive SVG groups and custom controls have keyboard support & aria-label
+        document.querySelectorAll("[data-iip-host], .illus-cable-card").forEach((el, idx) => {
+          if (!el.getAttribute("tabindex")) el.setAttribute("tabindex", "0");
+          if (!el.getAttribute("role")) el.setAttribute("role", "button");
+          if (!el.getAttribute("aria-label")) el.setAttribute("aria-label", "Elemen interaktif " + (idx + 1));
+          el.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              if (el.click) el.click();
+            }
+          });
+        });
+      }
+
       // Expose helpers for verification if run in test harness
       window.__UTS_LAB__ = {
         computeSubnet,
@@ -12181,9 +13946,11 @@
 
       // Init
       applyTheme();
-      ["router", "ip", "subnet", "kabel", "komdat"].forEach((id) => renderStoryBridge(id, 0));
+      STORY_CHAIN.forEach((c) => renderStoryBridge(c.id, 0));
       initMicroPeraga();
       initInteractiveIllustrations();
+      initGlossaryAndWorkedSubnet();
+      initStageDInteractiveGuides();
       renderKisiGrid();
       renderProgress();
       renderGameHud();
